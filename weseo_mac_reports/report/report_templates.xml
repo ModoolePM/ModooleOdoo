@@ -396,39 +396,55 @@
                             <div t-if="o.sale_id.partner_invoice_id" t-field="o.sale_id.partner_invoice_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                         </div>
                     </div>
+                    <t t-set="mac_weights" t-value="[]"/>
                     <table class="mac-grid o_ignore_layout_styling">
                         <thead>
                             <tr>
-                                <th>Artikel</th>
+                                <th style="width: 18%;">Artikel</th>
                                 <th>Beschreibung</th>
-                                <th class="text-end">Pos.-Gewicht</th>
-                                <th class="text-end">Liefermenge</th>
+                                <th class="text-end" style="width: 20%;">Pos.-Gewicht</th>
+                                <th class="text-end" style="width: 16%;">Liefermenge</th>
                             </tr>
                         </thead>
                         <tbody>
                             <t t-foreach="o._weseo_mac_moves()" t-as="move">
+                                <t t-set="mac_content" t-value="move.product_id._weseo_pack_content()"/>
+                                <t t-set="mac_pieces" t-value="move._weseo_mac_qty() * (mac_content[0] or 1.0)"/>
+                                <t t-set="mac_piece_uom" t-value="mac_content[1] or move._weseo_mac_uom().name"/>
+                                <t t-set="mac_weight" t-value="(move.product_id.weight or 0.0) * mac_pieces"/>
+                                <t t-set="mac_dummy" t-value="mac_weights.append(mac_weight)"/>
                                 <tr>
                                     <td><span t-field="move.product_id.default_code"/></td>
                                     <td>
                                         <span t-field="move.product_id.name"/>
                                         <div t-if="move.description_picking" t-field="move.description_picking"/>
+                                        <div t-if="mac_content[0]">
+                                            <span t-out="move._weseo_mac_qty()" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
+                                            <span t-out="move._weseo_mac_uom().name"/>
+                                        </div>
                                     </td>
-                                    <td class="text-end">
-                                        <span t-out="move._weseo_mac_weight()" t-options='{"widget": "float", "decimal_precision": "Stock Weight"}'/>
+                                    <td class="text-end text-nowrap">
+                                        <span t-out="mac_weight" t-options='{"widget": "float", "decimal_precision": "Stock Weight"}'/>
                                         <span t-field="move.product_id.weight_uom_name"/>
                                     </td>
                                     <td class="text-end text-nowrap">
-                                        <span t-out="move._weseo_mac_qty()" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
-                                        <span t-out="move._weseo_mac_uom().name"/>
+                                        <span t-out="mac_pieces" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
+                                        <span t-out="mac_piece_uom"/>
                                     </td>
                                 </tr>
                             </t>
                         </tbody>
                     </table>
-                    <p style="text-align: right; margin-top: 8px;">
-                        <strong>Summe Gewicht: </strong>
-                        <span t-out="o._weseo_mac_weight_total()" t-options='{"widget": "float", "decimal_precision": "Stock Weight"}'/>
-                    </p>
+                    <table class="o_ignore_layout_styling" style="width: 100%; margin-top: 6px; border-collapse: collapse; font-weight: 700;">
+                        <tr>
+                            <td style="width: 64%; text-align: right; padding: 2px 8px 0 0; border-top: 0; border-right: 0; border-bottom: 0; border-left: 0;">Summe Gewicht:</td>
+                            <td style="width: 20%; text-align: right; padding: 2px 5px 0 0; border-top: 0; border-right: 0; border-bottom: 0; border-left: 0; white-space: nowrap;">
+                                <span t-out="sum(mac_weights)" t-options='{"widget": "float", "decimal_precision": "Stock Weight"}'/>
+                                <span t-out="o._weseo_mac_moves()[:1].product_id.weight_uom_name"/>
+                            </td>
+                            <td style="width: 16%; border-top: 0; border-right: 0; border-bottom: 0; border-left: 0;"/>
+                        </tr>
+                    </table>
                     <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
                 </div>
             </t>
