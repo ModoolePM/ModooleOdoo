@@ -65,7 +65,6 @@ pack.
     'data': [
         'views/uom_uom_views.xml',
         'views/res_config_settings_views.xml',
-        'views/sale_portal_templates.xml',
         'report/sale_report_templates.xml',
         'report/invoice_report_templates.xml',
     ],

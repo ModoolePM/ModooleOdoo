@@ -36,5 +36,5 @@ computed from the price the logged-in customer actually pays.
     ],
     'installable': True,
     'application': False,
-    'auto_install': True,
+    'auto_install': False,
 }
