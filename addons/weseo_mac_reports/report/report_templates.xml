@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="external_layout">
+        <t t-set="company" t-value="company or (o and o.company_id) or user.company_id"/>
+        <div t-attf-class="header o_company_#{company.id}_layout">
+            <div class="text-end">
+                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="max-height: 68px;"/>
+            </div>
+        </div>
+        <div t-attf-class="article o_company_#{company.id}_layout"
+             t-att-data-oe-model="o and o._name"
+             t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <style>
+                .mac-doc { font-size: 11px; color: #222; }
+                .mac-doc h2 { font-size: 16px; margin: 12px 0 4px; }
+                .mac-info td { padding: 1px 10px 1px 0; vertical-align: top; }
+                .mac-info td.mac-label { white-space: nowrap; font-weight: 600; }
+                table.mac-grid { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                table.mac-grid th { border-bottom: 1px solid #222; font-size: 10px; padding: 3px 4px; }
+                table.mac-grid td { border-bottom: 1px solid #ddd; padding: 4px; vertical-align: top; }
+                table.mac-totals { margin-left: auto; margin-top: 8px; }
+                table.mac-totals td { padding: 2px 0 2px 16px; }
+                .mac-intro { margin: 8px 0; }
+            </style>
+            <t t-out="0"/>
+        </div>
+        <div t-attf-class="footer o_company_#{company.id}_layout" style="font-size: 8px; border-top: 1px solid #222; padding-top: 4px;">
+            <div class="row">
+                <div class="col-9">
+                    <div>
+                        <span t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                    </div>
+                    <div>
+                        <span t-if="company.phone" t-field="company.phone"/>
+                        <t t-if="company.phone and company.email"> · </t>
+                        <span t-if="company.email" t-field="company.email"/>
+                        <t t-if="company.website"> · <span t-field="company.website"/></t>
+                    </div>
+                    <div>
+                        <t t-if="company.vat"><span t-out="company.country_id.vat_label or 'UID'"/> <span t-field="company.vat"/></t>
+                        <t t-if="company.company_registry"> · <span t-field="company.company_registry"/></t>
+                    </div>
+                    <div t-if="company.report_footer" t-field="company.report_footer"/>
+                    <t t-foreach="company.partner_id.bank_ids" t-as="bank">
+                        <div>
+                            <span t-field="bank.bank_id.name"/>
+                            · IBAN <span t-field="bank.acc_number"/>
+                            <t t-if="bank.bank_id.bic"> · BIC <span t-field="bank.bank_id.bic"/></t>
+                        </div>
+                    </t>
+                </div>
+                <div class="col-3 text-end">
+                    Seite <span class="page"/> / <span class="topage"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="price_table">
+        <table class="mac-grid">
+            <thead>
+                <tr>
+                    <th name="th_position" class="text-end" style="width: 4%;">Pos</th>
+                    <th name="th_description" class="text-start">Artikel / Beschreibung</th>
+                    <th name="th_quantity" class="text-end">Menge EH</th>
+                    <th name="th_priceunit" class="text-end">Einzelpreis</th>
+                    <th name="th_net" class="text-end">Nettopreis</th>
+                    <th name="th_taxes" class="text-end">USt %</th>
+                    <th name="th_subtotal" class="text-end">Summe netto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="pos" t-value="0"/>
+                <t t-foreach="mac_lines" t-as="line">
+                    <tr t-if="line.display_type in ('line_section', 'line_subsection', 'line_note')">
+                        <td name="td_section_name" colspan="7">
+                            <span t-field="line.name"/>
+                        </td>
+                    </tr>
+                    <tr t-else="" name="tr_product">
+                        <t t-set="pos" t-value="pos + 1"/>
+                        <t t-set="figs" t-value="line._weseo_mac_figures()"/>
+                        <td name="td_position" class="text-end"><span t-out="pos"/></td>
+                        <td name="td_product_name">
+                            <div t-if="figs['code']"><strong t-out="figs['code']"/></div>
+                            <div t-field="line.name"/>
+                            <div t-if="figs['packs']" class="text-muted">
+                                <span t-out="figs['packs']" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
+                                <span t-out="figs['pack_uom']"/>
+                            </div>
+                        </td>
+                        <td name="td_product_quantity" class="text-end text-nowrap">
+                            <span t-out="figs['pieces']" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
+                            <span t-out="figs['piece_uom']"/>
+                        </td>
+                        <td name="td_product_priceunit" class="text-end text-nowrap">
+                            <span t-out="figs['list_price']" t-options='{"widget": "monetary", "display_currency": mac_currency}'/>
+                        </td>
+                        <td name="td_net" class="text-end text-nowrap">
+                            <span t-out="figs['net_price']" t-options='{"widget": "monetary", "display_currency": mac_currency}'/>
+                        </td>
+                        <td name="td_product_taxes" class="text-end"><span t-out="figs['taxes']"/></td>
+                        <td name="td_product_subtotal" class="text-end text-nowrap">
+                            <span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": mac_currency}'/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document" priority="99">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="weseo_mac_reports.external_layout">
+                <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+                <t t-set="o" t-value="doc"/>
+                <div class="page mac-doc">
+                    <div class="row">
+                        <div class="col-6">
+                            <div t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                        </div>
+                        <div class="col-6">
+                            <table class="mac-info">
+                                <tr>
+                                    <td class="mac-label">Kundennr.</td>
+                                    <td t-out="doc.partner_id.commercial_partner_id.ref or ''"/>
+                                </tr>
+                                <tr t-if="doc.client_order_ref">
+                                    <td class="mac-label">Ihr Zeichen</td>
+                                    <td t-field="doc.client_order_ref"/>
+                                </tr>
+                                <tr t-if="doc.partner_id.commercial_partner_id.vat">
+                                    <td class="mac-label">UID</td>
+                                    <td t-field="doc.partner_id.commercial_partner_id.vat"/>
+                                </tr>
+                                <tr t-if="doc.user_id">
+                                    <td class="mac-label">Sachbearbeiter</td>
+                                    <td t-field="doc.user_id.name"/>
+                                </tr>
+                                <tr t-if="doc.incoterm">
+                                    <td class="mac-label">Lieferbedingung</td>
+                                    <td t-field="doc.incoterm"/>
+                                </tr>
+                                <tr>
+                                    <td class="mac-label">Lieferadresse</td>
+                                    <td>
+                                        <div t-field="doc.partner_shipping_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="mac-label">Rechnungsadresse</td>
+                                    <td>
+                                        <div t-field="doc.partner_invoice_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <h2>
+                        <span t-if="env.context.get('proforma')">Proforma</span>
+                        <span t-elif="doc.state in ('draft', 'sent')">Angebot</span>
+                        <span t-else="">Auftragsbestätigung</span>
+                        <span t-field="doc.name"/>
+                    </h2>
+                    <div t-field="doc.date_order" t-options='{"widget": "date"}'/>
+                    <p class="mac-intro" t-if="doc.state in ('draft', 'sent')">Wir danken für Ihre Anfrage und bieten wie folgt freibleibend an.</p>
+                    <p class="mac-intro" t-else="">Wir danken für Ihren Auftrag und bestätigen diesen wie folgt.</p>
+                    <t t-set="mac_lines" t-value="doc._get_order_lines_to_report()"/>
+                    <t t-set="mac_currency" t-value="doc.currency_id"/>
+                    <t t-call="weseo_mac_reports.price_table"/>
+                    <table class="mac-totals">
+                        <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                        <t t-set="currency" t-value="doc.currency_id"/>
+                        <t t-call="account.document_tax_totals_template"/>
+                    </table>
+                    <p t-if="doc.payment_term_id"><strong>Zahlungsbedingung: </strong><span t-field="doc.payment_term_id"/></p>
+                    <p t-if="doc.note" t-field="doc.note"/>
+                    <p>Es gelten unsere allgemeinen Geschäftsbedingungen.</p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document" priority="99">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="weseo_mac_reports.external_layout">
+                <t t-set="o" t-value="o.with_context(lang=lang)"/>
+                <t t-set="mac_orders" t-value="o._weseo_mac_sale_orders()"/>
+                <t t-set="mac_pickings" t-value="o._weseo_mac_pickings()"/>
+                <div class="page mac-doc">
+                    <div class="row">
+                        <div class="col-6">
+                            <div t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                        </div>
+                        <div class="col-6">
+                            <table class="mac-info">
+                                <tr>
+                                    <td class="mac-label">Kundennr.</td>
+                                    <td t-out="o.partner_id.commercial_partner_id.ref or ''"/>
+                                </tr>
+                                <tr t-if="o.ref">
+                                    <td class="mac-label">Ihr Zeichen</td>
+                                    <td t-field="o.ref"/>
+                                </tr>
+                                <tr t-if="o.partner_id.commercial_partner_id.vat">
+                                    <td class="mac-label">UID</td>
+                                    <td t-field="o.partner_id.commercial_partner_id.vat"/>
+                                </tr>
+                                <tr t-if="o.invoice_user_id">
+                                    <td class="mac-label">Sachbearbeiter</td>
+                                    <td t-field="o.invoice_user_id.name"/>
+                                </tr>
+                                <tr t-if="o.invoice_incoterm_id">
+                                    <td class="mac-label">Lieferbedingung</td>
+                                    <td t-field="o.invoice_incoterm_id"/>
+                                </tr>
+                                <tr t-if="mac_orders">
+                                    <td class="mac-label">Auftrag Nr.</td>
+                                    <td>
+                                        <t t-foreach="mac_orders" t-as="mac_order">
+                                            <div t-field="mac_order.name"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr t-if="mac_orders">
+                                    <td class="mac-label">Auftragsdatum</td>
+                                    <td t-field="mac_orders[:1].date_order" t-options='{"widget": "date"}'/>
+                                </tr>
+                                <tr t-if="mac_pickings">
+                                    <td class="mac-label">Lieferschein</td>
+                                    <td>
+                                        <t t-foreach="mac_pickings" t-as="mac_picking">
+                                            <div t-field="mac_picking.name"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr t-if="mac_pickings">
+                                    <td class="mac-label">Lieferdatum</td>
+                                    <td t-field="mac_pickings[:1].date_done" t-options='{"widget": "date"}'/>
+                                </tr>
+                                <tr t-if="o.partner_shipping_id">
+                                    <td class="mac-label">Lieferadresse</td>
+                                    <td>
+                                        <div t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <h2>
+                        <span t-if="o.move_type == 'out_refund'">Gutschrift</span>
+                        <span t-elif="o.state == 'draft'">Rechnungsentwurf</span>
+                        <span t-elif="o.state == 'cancel'">Stornierte Rechnung</span>
+                        <span t-else="">Rechnung</span>
+                        <span t-field="o.name"/>
+                    </h2>
+                    <div t-field="o.invoice_date" t-options='{"widget": "date"}'/>
+                    <t t-set="mac_lines" t-value="o.invoice_line_ids.filtered(lambda line: line.display_type in ('product', 'line_section', 'line_note'))"/>
+                    <t t-set="mac_currency" t-value="o.currency_id"/>
+                    <t t-call="weseo_mac_reports.price_table"/>
+                    <table class="mac-totals">
+                        <t t-set="tax_totals" t-value="o.tax_totals"/>
+                        <t t-set="currency" t-value="o.currency_id"/>
+                        <t t-call="account.document_tax_totals_template"/>
+                    </table>
+                    <p t-if="o.invoice_payment_term_id"><strong>Zahlungsbedingung: </strong><span t-field="o.invoice_payment_term_id.note"/> <span t-if="not o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id"/></p>
+                    <p t-if="not is_html_empty(o.narration)" t-field="o.narration"/>
+                    <p>Es gelten unsere allgemeinen Geschäftsbedingungen.</p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="report_delivery_document" inherit_id="stock.report_delivery_document" priority="99">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="weseo_mac_reports.external_layout">
+                <t t-set="o" t-value="o.with_context(lang=o._get_report_lang())"/>
+                <t t-set="mac_partner" t-value="o.partner_id"/>
+                <div class="page mac-doc">
+                    <div class="row">
+                        <div class="col-6">
+                            <div t-if="mac_partner" t-field="mac_partner" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                        </div>
+                        <div class="col-6">
+                            <table class="mac-info">
+                                <tr>
+                                    <td class="mac-label">Kundennr.</td>
+                                    <td t-out="mac_partner.commercial_partner_id.ref or ''"/>
+                                </tr>
+                                <tr t-if="mac_partner">
+                                    <td class="mac-label">Besteller</td>
+                                    <td t-field="mac_partner.name"/>
+                                </tr>
+                                <tr t-if="o.sale_id or o.origin">
+                                    <td class="mac-label">Auftragsnummer</td>
+                                    <td t-out="o.sale_id.name or o.origin"/>
+                                </tr>
+                                <tr t-if="o.user_id">
+                                    <td class="mac-label">Sachbearbeiter</td>
+                                    <td t-field="o.user_id.name"/>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <h2>Lieferschein <span t-field="o.name"/></h2>
+                    <div t-if="o.state == 'done'" t-field="o.date_done" t-options='{"widget": "date"}'/>
+                    <div t-else="" t-field="o.scheduled_date" t-options='{"widget": "date"}'/>
+                    <table class="mac-grid">
+                        <thead>
+                            <tr>
+                                <th>Artikel</th>
+                                <th>Beschreibung</th>
+                                <th class="text-end">Pos.-Gewicht</th>
+                                <th class="text-end">Liefermenge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o._weseo_mac_moves()" t-as="move">
+                                <tr>
+                                    <td><span t-field="move.product_id.default_code"/></td>
+                                    <td>
+                                        <span t-field="move.product_id.name"/>
+                                        <div t-if="move.description_picking" t-field="move.description_picking"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="move._weseo_mac_weight()" t-options='{"widget": "float", "decimal_precision": "Stock Weight"}'/>
+                                        <span t-field="move.product_id.weight_uom_name"/>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <span t-out="move._weseo_mac_qty()" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
+                                        <span t-out="move._weseo_mac_uom().name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <p class="text-end">
+                        <strong>Gesamtgewicht </strong>
+                        <span t-out="o._weseo_mac_weight_total()" t-options='{"widget": "float", "decimal_precision": "Stock Weight"}'/>
+                    </p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

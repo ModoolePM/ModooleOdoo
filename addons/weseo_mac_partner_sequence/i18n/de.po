@@ -1,0 +1,80 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* weseo_mac_partner_sequence
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields,field_description:weseo_mac_partner_sequence.field_res_partner__ref
+msgid "Customer Number"
+msgstr "Kundennummer"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields,field_description:weseo_mac_partner_sequence.field_res_partner__weseo_supplier_number
+msgid "Supplier Number"
+msgstr "Lieferantennummer"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields,field_description:weseo_mac_partner_sequence.field_res_partner__weseo_partner_role
+msgid "Contact Type"
+msgstr "Kontaktart"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields.selection,name:weseo_mac_partner_sequence.selection__res_partner__weseo_partner_role__customer
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields.selection,name:weseo_mac_partner_sequence.selection__res_partner__weseo_partner_role__supplier
+msgid "Supplier"
+msgstr "Lieferant"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields.selection,name:weseo_mac_partner_sequence.selection__res_partner__weseo_partner_role__both
+msgid "Customer and Supplier"
+msgstr "Kunde und Lieferant"
+
+#. module: weseo_mac_partner_sequence
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Contact Numbers"
+msgstr "Kontaktnummern"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields,field_description:weseo_mac_partner_sequence.field_res_config_settings__weseo_partner_customer_next
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Next customer number"
+msgstr "Nächste Kundennummer"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields,field_description:weseo_mac_partner_sequence.field_res_config_settings__weseo_partner_supplier_next
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Next supplier number"
+msgstr "Nächste Lieferantennummer"
+
+#. module: weseo_mac_partner_sequence
+#: model:ir.model.fields,field_description:weseo_mac_partner_sequence.field_res_config_settings__weseo_partner_number_minimum
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Minimum number"
+msgstr "Mindestnummer"
+
+#. module: weseo_mac_partner_sequence
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Drawn when a customer is saved. Closing the form without saving does not consume a number."
+msgstr "Wird vergeben, wenn ein Kunde gespeichert wird. Schließen ohne Speichern verbraucht keine Nummer."
+
+#. module: weseo_mac_partner_sequence
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Drawn when a supplier is saved. Closing the form without saving does not consume a number."
+msgstr "Wird vergeben, wenn ein Lieferant gespeichert wird. Schließen ohne Speichern verbraucht keine Nummer."
+
+#. module: weseo_mac_partner_sequence
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Customer and supplier numbers must be at least this value and six digits."
+msgstr "Kunden- und Lieferantennummern müssen mindestens diesen Wert und sechs Stellen haben."

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="cart_line_description_following_lines"
+              inherit_id="website_sale.cart_line_description_following_lines">
+        <xpath expr="//div[@t-if='description_lines']" position="after">
+            <div t-if="line.x_weseo_pack_content" name="weseo_pack_content" class="text-muted small">
+                <span t-field="line.x_weseo_pack_content" t-options="{'widget': 'float', 'min_precision': 0}"/>
+                <span t-field="line.x_weseo_pack_unit_name"/> /
+                <span t-field="line.product_uom_id.name"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

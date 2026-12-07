@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On the add-to-cart wrapper and not on the quantity selector, so the hint stays when
+         a website turns the selector off. -->
+    <template id="cta_wrapper" inherit_id="website_sale.cta_wrapper">
+        <div id="add_to_cart_wrap" position="inside">
+            <t t-set="weseo_pack_hint" t-value="product._weseo_pack_hint()"/>
+            <small t-if="weseo_pack_hint" name="weseo_pack_hint" class="w-100 order-last text-muted"
+                   t-out="weseo_pack_hint"/>
+        </div>
+    </template>
+</odoo>

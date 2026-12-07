@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.weseo_sale_whole_units</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="uom_settings" position="after">
+                <setting id="weseo_base_unit_price" help="Show what a pack holds and the price per piece, e.g. 12 pieces at € 4.80 each. Set the content per product in the field Reference Unit.">
+                    <field name="group_show_uom_price"/>
+                </setting>
+            </setting>
+        </field>
+    </record>
+
+</odoo>

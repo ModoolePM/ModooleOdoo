@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_weseo_numbers" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.weseo.numbers</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Contact Numbers" name="weseo_partner_numbers">
+                    <setting string="Next customer number" help="Drawn when a customer is saved. Closing the form without saving does not consume a number.">
+                        <field name="weseo_partner_customer_next"/>
+                    </setting>
+                    <setting string="Next supplier number" help="Drawn when a supplier is saved. Closing the form without saving does not consume a number.">
+                        <field name="weseo_partner_supplier_next"/>
+                    </setting>
+                    <setting string="Minimum number" help="Customer and supplier numbers must be at least this value and six digits.">
+                        <field name="weseo_partner_number_minimum"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

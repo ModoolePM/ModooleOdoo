@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The same two columns as on the quotation. The invoice counts the width of its
+        section rows itself (line_colspan = 3 + ...), so both places that set it get the
+        two columns added; grouped product rows get two empty cells instead.
+    -->
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-set='display_discount']" position="after">
+            <t t-set="display_pack" t-value="any(l.x_weseo_pack_content for l in lines_to_report)"/>
+        </xpath>
+
+        <xpath expr="//th[@name='th_quantity']" position="after">
+            <th t-if="display_pack" name="th_weseo_pack_content" class="text-end text-nowrap">
+                <span>Content</span>
+            </th>
+            <th t-if="display_pack" name="th_weseo_piece_price"
+                t-attf-class="text-end text-nowrap {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                <span>Price per Piece</span>
+            </th>
+        </xpath>
+        <xpath expr="//th[@name='th_priceunit']/span" position="replace">
+            <span t-if="display_pack">Pack Price</span>
+            <span t-else="">Unit Price</span>
+        </xpath>
+
+        <xpath expr="//td[@name='td_quantity']" position="after">
+            <td t-if="display_pack" name="td_weseo_pack_content" class="text-end text-nowrap">
+                <t t-if="line.x_weseo_pack_content">
+                    <span t-field="line.x_weseo_pack_content" t-options="{'widget': 'float', 'min_precision': 0}"/>
+                    <span t-field="line.x_weseo_pack_unit_name"/>
+                </t>
+            </td>
+            <td t-if="display_pack" name="td_weseo_piece_price"
+                t-attf-class="text-end text-nowrap {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                <span t-if="line.x_weseo_pack_content and not hide_prices" t-field="line.x_weseo_piece_price"/>
+            </td>
+        </xpath>
+
+        <xpath expr="(//t[@t-set='line_colspan'])[1]" position="after">
+            <t t-if="display_pack" t-set="line_colspan" t-value="line_colspan + 2"/>
+        </xpath>
+        <xpath expr="(//t[@t-set='line_colspan'])[3]" position="after">
+            <t t-if="display_pack" t-set="line_colspan" t-value="line_colspan + 2"/>
+        </xpath>
+        <xpath expr="//td[@name='td_quantity_grouped']" position="after">
+            <t t-if="display_pack and (hide_details or grouped_line['display_type'] == 'product')">
+                <td name="td_weseo_pack_content_grouped"/>
+                <td name="td_weseo_piece_price_grouped"
+                    t-attf-class="{{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

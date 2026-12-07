@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The portal table is narrower than the PDF: content and price per piece go under
+         quantity and price instead of into columns of their own. -->
+    <template id="sale_order_portal_content" inherit_id="sale.sale_order_portal_content">
+        <xpath expr="//td[@name='td_product_quantity']/div[@id='quote_qty']" position="after">
+            <div t-if="line.x_weseo_pack_content" name="weseo_pack_content" class="text-muted small text-nowrap">
+                <span t-field="line.x_weseo_pack_content" t-options="{'widget': 'float', 'min_precision': 0}"/>
+                <span t-field="line.x_weseo_pack_unit_name"/> /
+                <span t-field="line.product_uom_id.name"/>
+            </div>
+        </xpath>
+        <xpath expr="//td[@name='td_product_priceunit']/t[@t-if='not collapse_prices']" position="inside">
+            <div t-if="line.x_weseo_pack_content" name="weseo_piece_price" class="text-muted small text-nowrap">
+                <span
+                    t-out="line._get_discounted_price() / line.x_weseo_pack_content"
+                    t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                /> / <span t-field="line.x_weseo_pack_unit_name"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

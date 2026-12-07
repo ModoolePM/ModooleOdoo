@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_weseo_numbers" model="ir.ui.view">
+        <field name="name">res.partner.form.weseo.numbers</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="before">
+                <field name="weseo_numbering_applies" invisible="1"/>
+                <field name="weseo_partner_role"
+                       invisible="not weseo_numbering_applies"
+                       required="weseo_numbering_applies"/>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="invisible">weseo_partner_role not in ('customer', 'both') and weseo_numbering_applies</attribute>
+                <attribute name="readonly">id and ref and weseo_partner_role in ('customer', 'both')</attribute>
+                <attribute name="required">weseo_partner_role in ('customer', 'both')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="weseo_supplier_number"
+                       invisible="weseo_partner_role not in ('supplier', 'both')"
+                       readonly="id and weseo_supplier_number"
+                       required="weseo_partner_role in ('supplier', 'both')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_weseo_numbers" model="ir.ui.view">
+        <field name="name">res.partner.list.weseo.numbers</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="weseo_partner_role" optional="hide"/>
+                <field name="ref" optional="show"/>
+                <field name="weseo_supplier_number" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- noupdate: an upgrade must not rewind numbers the staging has already issued. -->
+    <record id="seq_weseo_partner_customer" model="ir.sequence">
+        <field name="name">Customer Number</field>
+        <field name="code">weseo.partner.customer</field>
+        <field name="padding">6</field>
+        <field name="number_next">208000</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_weseo_partner_supplier" model="ir.sequence">
+        <field name="name">Supplier Number</field>
+        <field name="code">weseo.partner.supplier</field>
+        <field name="padding">6</field>
+        <field name="number_next">300001</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="weseo_partner_number_minimum" model="ir.config_parameter">
+        <field name="key">weseo_mac_partner_sequence.minimum</field>
+        <field name="value">100000</field>
+    </record>
+
+</odoo>

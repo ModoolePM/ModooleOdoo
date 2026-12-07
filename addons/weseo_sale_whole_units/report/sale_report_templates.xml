@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Content and price per piece as two columns after the quantity. Each new header
+        raises colspan_count like the standard headers do, so section and combo rows,
+        which take their width from it, stay aligned.
+    -->
+    <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-set='display_discount']" position="after">
+            <t t-set="display_pack" t-value="any(l.x_weseo_pack_content for l in lines_to_report)"/>
+        </xpath>
+
+        <xpath expr="//th[@name='th_quantity']" position="after">
+            <th t-if="display_pack" name="th_weseo_pack_content" class="text-end text-nowrap">
+                <t t-set="colspan_count" t-value="(colspan_count or 0) + 1"/>
+                <span>Content</span>
+            </th>
+            <th t-if="display_pack" name="th_weseo_piece_price" class="text-end text-nowrap">
+                <t t-set="colspan_count" t-value="(colspan_count or 0) + 1"/>
+                <span>Price per Piece</span>
+            </th>
+        </xpath>
+        <xpath expr="//th[@name='th_priceunit']" position="replace">
+            <th name="th_priceunit" class="text-end text-nowrap">
+                <t t-set="colspan_count" t-value="(colspan_count or 0) + 1"/>
+                <span t-if="display_pack">Pack Price</span>
+                <span t-else="">Unit Price</span>
+            </th>
+        </xpath>
+
+        <xpath expr="//td[@name='td_product_quantity']" position="after">
+            <td t-if="display_pack" name="td_weseo_pack_content" class="text-end text-nowrap">
+                <t t-if="line.x_weseo_pack_content">
+                    <span t-field="line.x_weseo_pack_content" t-options="{'widget': 'float', 'min_precision': 0}"/>
+                    <span t-field="line.x_weseo_pack_unit_name"/>
+                </t>
+            </td>
+            <td t-if="display_pack" name="td_weseo_piece_price" class="text-end text-nowrap">
+                <t t-if="line.x_weseo_pack_content and not collapse_prices">
+                    <span
+                        t-if="line.discount &lt; 0"
+                        t-out="(1 - line.discount / 100.0) * line.x_weseo_piece_price"
+                        t-options='{"widget": "float", "decimal_precision": "Product Price"}'
+                    />
+                    <span t-else="" t-field="line.x_weseo_piece_price"/>
+                </t>
+            </td>
+        </xpath>
+
+        <xpath expr="//td[@name='td_section_group_quantity']" position="after">
+            <td t-if="display_pack" name="td_weseo_section_group_pack_content"/>
+            <td t-if="display_pack" name="td_weseo_section_group_piece_price"/>
+        </xpath>
+        <!-- Odoo 19 sizes section rows from a fixed count. Odoo 20 uses colspan_count, which the headers above already increment. -->
+        <xpath expr="//t[@t-set='section_name_colspan']" position="after">
+            <t t-if="display_pack" t-set="section_name_colspan" t-value="section_name_colspan + 2"/>
+        </xpath>
+        <xpath expr="//td[@name='td_combo_name']" position="attributes">
+            <attribute name="t-att-colspan">3 + (1 if display_discount else 0) + (1 if display_taxes else 0) + (2 if display_pack else 0)</attribute>
+        </xpath>
+    </template>
+</odoo>

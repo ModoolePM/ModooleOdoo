@@ -1,0 +1,130 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* weseo_sale_whole_units
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: weseo_sale_whole_units
+#. odoo-python
+#: code:addons/weseo_sale_whole_units/models/product_product.py:0
+msgid ""
+"%(product)s is sold in whole units (%(uom)s) only. The quantity was rounded "
+"up to %(qty)s."
+msgstr ""
+"%(product)s wird nur in ganzen Einheiten (%(uom)s) verkauft. Die Menge wurde "
+"auf %(qty)s aufgerundet."
+
+#. module: weseo_sale_whole_units
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_saleorder_document
+msgid "<span>Content</span>"
+msgstr "<span>Inhalt</span>"
+
+#. module: weseo_sale_whole_units
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_saleorder_document
+msgid "<span>Price per Piece</span>"
+msgstr "<span>Stückpreis</span>"
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_account_move_line__x_weseo_pack_content
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_sale_order_line__x_weseo_pack_content
+msgid "Pack Content"
+msgstr "Gebindeinhalt"
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_account_move_line__x_weseo_pack_unit_name
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_sale_order_line__x_weseo_pack_unit_name
+msgid "Pack Content Unit"
+msgstr "Einheit des Gebindeinhalts"
+
+#. module: weseo_sale_whole_units
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_saleorder_document
+msgid "Pack Price"
+msgstr "Gebindepreis"
+
+#. module: weseo_sale_whole_units
+#. odoo-python
+#: code:addons/weseo_sale_whole_units/models/product_product.py:0
+msgid "Piece"
+msgstr "Stück"
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,help:weseo_sale_whole_units.field_account_move_line__x_weseo_pack_content
+#: model:ir.model.fields,help:weseo_sale_whole_units.field_sale_order_line__x_weseo_pack_content
+msgid ""
+"Pieces in one unit of this line, from the reference unit of the product. 0 "
+"when the product is not sold in packs."
+msgstr ""
+"Stück in einer Einheit dieser Zeile, aus der Referenzeinheit des Produkts. 0, "
+"wenn das Produkt nicht in Gebinden verkauft wird."
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_account_move_line__x_weseo_piece_price
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_sale_order_line__x_weseo_piece_price
+msgid "Price per Piece"
+msgstr "Stückpreis"
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,help:weseo_sale_whole_units.field_uom_uom__x_weseo_whole_units
+msgid ""
+"Quotation and order lines in this unit are rounded up to a whole number: 2.5"
+" becomes 3. Use it for packs such as cartons, crates or pallets that are "
+"never opened for a sale."
+msgstr ""
+"Angebots- und Auftragszeilen in dieser Einheit werden auf eine ganze Zahl "
+"aufgerundet: aus 2,5 wird 3. Für Gebinde wie Karton, Kiste oder Palette, die "
+"für einen Verkauf nie geöffnet werden."
+
+#. module: weseo_sale_whole_units
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.res_config_settings_view_form
+msgid ""
+"Show what a pack holds and the price per piece, e.g. 12 pieces at € 4.80 "
+"each. Set the content per product in the field Reference Unit."
+msgstr ""
+"Zeigt, was ein Gebinde enthält, und den Stückpreis, z. B. 12 Stück zu je "
+"4,80 €. Den Inhalt je Produkt im Feld Referenzeinheit pflegen."
+
+#. module: weseo_sale_whole_units
+#: model:ir.module.module,summary:base.module_weseo_sale_whole_units
+msgid ""
+"Sell in whole packs only (carton, crate, bag, pallet): quantities are "
+"rounded up, and quotations and invoices show the content per pack and the "
+"price per piece"
+msgstr ""
+"Verkauf nur in ganzen Gebinden (Karton, Kiste, Sack, Palette): Mengen werden "
+"aufgerundet, Angebot und Rechnung zeigen Inhalt je Gebinde und Stückpreis"
+
+#. module: weseo_sale_whole_units
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:weseo_sale_whole_units.report_saleorder_document
+msgid "Unit Price"
+msgstr "Einzelpreis"
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,help:weseo_sale_whole_units.field_account_move_line__x_weseo_piece_price
+#: model:ir.model.fields,help:weseo_sale_whole_units.field_sale_order_line__x_weseo_piece_price
+msgid "Unit price of the line divided by the pack content, before discount."
+msgstr "Einzelpreis der Zeile geteilt durch den Gebindeinhalt, vor Rabatt."
+
+#. module: weseo_sale_whole_units
+#: model:ir.model.fields,field_description:weseo_sale_whole_units.field_uom_uom__x_weseo_whole_units
+msgid "Whole Units Only"
+msgstr "Nur ganze Einheiten"
+
+#. module: weseo_sale_whole_units
+#. odoo-python
+#: code:addons/weseo_sale_whole_units/models/sale_order_line.py:0
+msgid "Whole units only"
+msgstr "Nur ganze Einheiten"
