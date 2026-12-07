@@ -26,6 +26,11 @@
     <record id="sale.action_report_saleorder" model="ir.actions.report">
         <field name="paperformat_id" ref="paperformat_mac_a4"/>
     </record>
+    <!-- Quotation / Order prints the same document without the quote-builder wrapper.
+         Without its own paper format it falls back to the company A4, whose top margin is 52mm. -->
+    <record id="sale_pdf_quote_builder.action_report_saleorder_raw" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat_mac_a4"/>
+    </record>
     <record id="account.account_invoices" model="ir.actions.report">
         <field name="paperformat_id" ref="paperformat_mac_a4"/>
     </record>
