@@ -49,16 +49,24 @@
                 .mac-doc { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10.5px; color: #222; }
                 .mac-doc h1 { font-size: 20px; font-weight: 700; margin: 16px 0 6px; }
                 .mac-address { font-weight: 700; line-height: 1.35; }
-                table.mac-meta { width: 100%; border-collapse: collapse; }
-                table.mac-meta td { padding: 1px 0; vertical-align: top; }
-                table.mac-meta td.mac-label { width: 42%; padding-right: 8px; white-space: nowrap; }
-                .mac-block-label { font-weight: 700; margin-top: 8px; }
+                table.mac-plain, table.mac-plain td, table.mac-plain th,
+                table.mac-sums, table.mac-sums td {
+                    border: none !important;
+                    background: transparent !important;
+                    box-shadow: none !important;
+                }
+                table.mac-plain { width: 100%; border-collapse: collapse; }
+                table.mac-plain td { padding: 1px 0; vertical-align: top; }
+                table.mac-plain td.mac-label { width: 42%; padding-right: 12px; white-space: nowrap; }
+                .mac-block-label { font-weight: 700; margin-top: 10px; }
                 table.mac-grid { width: 100%; border-collapse: collapse; margin-top: 12px; border: 1px solid #222; }
-                table.mac-grid th { border-bottom: 1px solid #222; font-size: 10px; font-weight: 700; padding: 4px 5px; }
-                table.mac-grid td { border-bottom: 1px solid #e4e4e4; padding: 4px 5px; vertical-align: top; }
-                table.mac-bottom { width: 100%; margin-top: 12px; border-collapse: collapse; }
-                table.mac-bottom td { vertical-align: top; }
-                .mac-box { border: 1px solid #222; padding: 6px 8px; }
+                table.mac-grid th { border-bottom: 1px solid #222; font-size: 10px; font-weight: 700; padding: 4px 5px; background: transparent; }
+                table.mac-grid td { border: none; border-bottom: 1px solid #ececec; padding: 5px; vertical-align: top; background: transparent; }
+                table.mac-bottom { width: 100%; margin-top: 14px; border-collapse: collapse; }
+                table.mac-bottom td { vertical-align: top; border: none !important; background: transparent !important; }
+                table.mac-sums { margin-left: auto; border-collapse: collapse; }
+                table.mac-sums td { padding: 2px 0 2px 24px; }
+                table.mac-sums tr.mac-grand td { border-top: 1px solid #222 !important; padding-top: 4px; font-weight: 700; }
                 .mac-intro { margin: 10px 0 4px; }
                 .mac-legal { margin-top: 10px; }
             </style>
@@ -100,7 +108,7 @@
     </template>
 
     <template id="price_table">
-        <table class="mac-grid">
+        <table class="mac-grid o_ignore_layout_styling">
             <thead>
                 <tr>
                     <th name="th_position" class="text-end" style="width: 4%;">Pos</th>
@@ -127,7 +135,11 @@
                         <td name="td_position" class="text-end"><span t-out="pos"/></td>
                         <td name="td_product_code"><span t-out="figs['code']"/></td>
                         <td name="td_product_name">
-                            <div t-field="line.name"/>
+                            <t t-set="mac_desc" t-value="(line.name or '').split('\n')"/>
+                            <t t-set="mac_title" t-value="mac_desc[:1] and mac_desc[0] or ''"/>
+                            <t t-if="figs['code'] and mac_title.startswith('[' + figs['code'] + ']')" t-set="mac_title" t-value="mac_title[len(figs['code']) + 2:].strip()"/>
+                            <div t-if="mac_title" t-out="mac_title"/>
+                            <div t-if="len(mac_desc) &gt; 1" t-out="'\n'.join(mac_desc[1:])" style="white-space: pre-line;"/>
                             <div t-if="figs['packs']">
                                 <span t-out="figs['packs']" t-options='{"widget": "float", "decimal_precision": "Product Unit"}'/>
                                 <span t-out="figs['pack_uom']"/>
@@ -159,7 +171,7 @@
                 <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
                 <t t-set="o" t-value="doc"/>
                 <div class="page mac-doc">
-                    <table style="width: 100%; border-collapse: collapse;">
+                    <table class="mac-plain o_ignore_layout_styling">
                         <tr>
                             <td style="width: 46%; vertical-align: top; padding-right: 16px;">
                                 <div class="mac-address" t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
@@ -179,7 +191,7 @@
                                 </div>
                             </td>
                             <td style="width: 54%; vertical-align: top;">
-                                <table class="mac-meta">
+                                <table class="mac-plain o_ignore_layout_styling">
                                     <tr>
                                         <td class="mac-label">Kundennr.</td>
                                         <td t-out="doc.partner_id.commercial_partner_id.ref or ''"/>
@@ -213,20 +225,29 @@
                     <t t-set="mac_lines" t-value="doc._get_order_lines_to_report()"/>
                     <t t-set="mac_currency" t-value="doc.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
-                    <table class="mac-bottom">
+                    <table class="mac-bottom o_ignore_layout_styling">
                         <tr>
-                            <td style="width: 48%; padding-right: 12px;">
-                                <div class="mac-box" t-if="doc.payment_term_id">
+                            <td style="width: 55%; padding-right: 16px;">
+                                <div t-if="doc.payment_term_id">
                                     <strong>Zahlungskondition:</strong>
                                     <div t-field="doc.payment_term_id"/>
                                 </div>
                             </td>
                             <td>
-                                <div class="mac-box">
-                                    <t t-set="tax_totals" t-value="doc.tax_totals"/>
-                                    <t t-set="currency" t-value="doc.currency_id"/>
-                                    <t t-call="account.document_tax_totals_template"/>
-                                </div>
+                                <table class="mac-sums o_ignore_layout_styling">
+                                    <tr>
+                                        <td>Summe exkl. USt.</td>
+                                        <td class="text-end"><span t-field="doc.amount_untaxed"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Summe USt.</td>
+                                        <td class="text-end"><span t-field="doc.amount_tax"/></td>
+                                    </tr>
+                                    <tr class="mac-grand">
+                                        <td>Gesamt inkl. USt.</td>
+                                        <td class="text-end"><span t-field="doc.amount_total"/> EUR</td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                     </table>
@@ -244,7 +265,7 @@
                 <t t-set="mac_orders" t-value="o._weseo_mac_sale_orders()"/>
                 <t t-set="mac_pickings" t-value="o._weseo_mac_pickings()"/>
                 <div class="page mac-doc">
-                    <table style="width: 100%; border-collapse: collapse;">
+                    <table class="mac-plain o_ignore_layout_styling">
                         <tr>
                             <td style="width: 46%; vertical-align: top; padding-right: 16px;">
                                 <div class="mac-address" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
@@ -265,7 +286,7 @@
                                 </div>
                             </td>
                             <td style="width: 54%; vertical-align: top;">
-                                <table class="mac-meta">
+                                <table class="mac-plain o_ignore_layout_styling">
                                     <tr>
                                         <td class="mac-label">Kundennummer</td>
                                         <td t-out="o.partner_id.commercial_partner_id.ref or ''"/>
@@ -303,10 +324,10 @@
                     <t t-set="mac_lines" t-value="o.invoice_line_ids.filtered(lambda line: line.display_type in ('product', 'line_section', 'line_note'))"/>
                     <t t-set="mac_currency" t-value="o.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
-                    <table class="mac-bottom">
+                    <table class="mac-bottom o_ignore_layout_styling">
                         <tr>
-                            <td style="width: 48%; padding-right: 12px;">
-                                <div class="mac-box" t-if="o.invoice_payment_term_id">
+                            <td style="width: 55%; padding-right: 16px;">
+                                <div t-if="o.invoice_payment_term_id">
                                     <strong>Zahlungskondition:</strong>
                                     <div>
                                         <span t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note"/>
@@ -315,11 +336,20 @@
                                 </div>
                             </td>
                             <td>
-                                <div class="mac-box">
-                                    <t t-set="tax_totals" t-value="o.tax_totals"/>
-                                    <t t-set="currency" t-value="o.currency_id"/>
-                                    <t t-call="account.document_tax_totals_template"/>
-                                </div>
+                                <table class="mac-sums o_ignore_layout_styling">
+                                    <tr>
+                                        <td>Summe exkl. USt.</td>
+                                        <td class="text-end"><span t-field="o.amount_untaxed"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Summe USt.</td>
+                                        <td class="text-end"><span t-field="o.amount_tax"/></td>
+                                    </tr>
+                                    <tr class="mac-grand">
+                                        <td>Gesamt inkl. USt.</td>
+                                        <td class="text-end"><span t-field="o.amount_total"/> EUR</td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                     </table>
@@ -336,7 +366,7 @@
                 <t t-set="o" t-value="o.with_context(lang=o._get_report_lang())"/>
                 <t t-set="mac_partner" t-value="o.partner_id"/>
                 <div class="page mac-doc">
-                    <table style="width: 100%; border-collapse: collapse;">
+                    <table class="mac-plain o_ignore_layout_styling">
                         <tr>
                             <td style="width: 46%; vertical-align: top; padding-right: 16px;">
                                 <div class="mac-address" t-if="mac_partner" t-field="mac_partner" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
@@ -354,7 +384,7 @@
                                 </div>
                             </td>
                             <td style="width: 54%; vertical-align: top;">
-                                <table class="mac-meta">
+                                <table class="mac-plain o_ignore_layout_styling">
                                     <tr>
                                         <td class="mac-label">Kundennummer</td>
                                         <td t-out="mac_partner.commercial_partner_id.ref or ''"/>
@@ -387,7 +417,7 @@
                             </td>
                         </tr>
                     </table>
-                    <table class="mac-grid">
+                    <table class="mac-grid o_ignore_layout_styling">
                         <thead>
                             <tr>
                                 <th>Artikel</th>
