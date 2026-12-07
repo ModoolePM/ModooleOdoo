@@ -248,7 +248,7 @@
                         </div>
                         <div class="mac-sum mac-grand">
                             <span class="mac-sum-label">Gesamt inkl. USt.</span>
-                            <span class="mac-sum-amt"><span t-field="doc.amount_total"/> EUR</span>
+                            <span class="mac-sum-amt"><span t-field="doc.amount_total"/></span>
                         </div>
                     </div>
                     <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 22mm;">
@@ -337,7 +337,7 @@
                         </div>
                         <div class="mac-sum mac-grand">
                             <span class="mac-sum-label">Gesamt inkl. USt.</span>
-                            <span class="mac-sum-amt"><span t-field="o.amount_total"/> EUR</span>
+                            <span class="mac-sum-amt"><span t-field="o.amount_total"/></span>
                         </div>
                     </div>
                     <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 22mm;">

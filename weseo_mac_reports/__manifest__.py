@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WESEO – MAC Documents',
-    'version': '19.0.1.0.12',
+    'version': '19.0.1.0.13',
     'license': 'OPL-1',
     'author': 'WESEO',
     'category': 'Sales/Sales',
