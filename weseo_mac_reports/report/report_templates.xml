@@ -351,7 +351,7 @@
                 <div class="page mac-doc">
                     <div class="mac-party" style="overflow: hidden;">
                         <div style="float: left; width: 46%; padding-right: 16px;">
-                            <div class="mac-address" t-if="mac_partner" t-field="mac_partner" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                            <div class="mac-address" t-if="o.partner_id" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                             <h1>Lieferschein</h1>
                             <div>
                                 <strong>Nr.: </strong><span t-field="o.name"/>
@@ -372,11 +372,11 @@
                             </div>
                             <div class="mac-field" t-if="mac_partner">
                                 <span class="mac-label">Besteller</span>
-                                <span t-field="mac_partner.name"/>
+                                <span t-field="o.partner_id.name"/>
                             </div>
                             <div class="mac-field" t-if="mac_partner.commercial_partner_id.vat">
                                 <span class="mac-label">Ihre UID</span>
-                                <span t-field="mac_partner.commercial_partner_id.vat"/>
+                                <span t-field="o.partner_id.commercial_partner_id.vat"/>
                             </div>
                             <div class="mac-field" t-if="o.user_id">
                                 <span class="mac-label">Sachbearbeiter</span>
@@ -391,7 +391,7 @@
                                 <span t-out="o.sale_id.name or o.origin"/>
                             </div>
                             <div class="mac-block-label" t-if="mac_partner">Besteller:</div>
-                            <div t-if="mac_partner" t-field="mac_partner" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                            <div t-if="o.partner_id" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                             <div class="mac-block-label" t-if="o.sale_id.partner_invoice_id">Rechnungsadresse:</div>
                             <div t-if="o.sale_id.partner_invoice_id" t-field="o.sale_id.partner_invoice_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                         </div>
