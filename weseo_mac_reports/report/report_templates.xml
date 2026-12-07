@@ -14,12 +14,12 @@
         <field name="page_height">0</field>
         <field name="page_width">0</field>
         <field name="orientation">Portrait</field>
-        <field name="margin_top">48</field>
+        <field name="margin_top">12</field>
         <field name="margin_bottom">32</field>
         <field name="margin_left">14</field>
         <field name="margin_right">12</field>
         <field name="header_line" eval="False"/>
-        <field name="header_spacing">42</field>
+        <field name="header_spacing">8</field>
         <field name="dpi">90</field>
     </record>
 
@@ -35,11 +35,7 @@
 
     <template id="external_layout">
         <t t-set="company" t-value="company or (o and o.company_id) or user.company_id"/>
-        <div t-attf-class="header o_company_#{company.id}_layout" style="font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;">
-            <div style="text-align: right; padding-top: 2mm;">
-                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
-            </div>
-        </div>
+        <div t-attf-class="header o_company_#{company.id}_layout"/>
         <div t-attf-class="article o_company_#{company.id}_layout"
              t-att-data-oe-model="o and o._name"
              t-att-data-oe-id="o and o.id"
@@ -69,14 +65,20 @@
                 table.mac-bottom { width: 100%; margin-top: 14px; border-collapse: collapse; }
                 table.mac-bottom td { vertical-align: top; border: none !important; background: transparent !important; }
                 table.mac-bottom::before { content: none !important; display: none !important; border: 0 !important; }
+                .mac-logo { text-align: right; margin: 0 0 4mm; }
+                .mac-logo img { height: 34mm; width: auto; }
+                .mac-sums-wrap { width: 100%; overflow: hidden; }
                 table.mac-sums { margin-top: 8px; margin-left: auto; border-collapse: collapse; font-size: 13px; font-weight: 700; }
                 table.mac-sums td { padding: 3px 0 3px 28px; font-size: 13px; font-weight: 700; }
                 table.mac-sums tr.mac-grand td { border-top: 2px solid #222 !important; padding-top: 5px; font-size: 14px; }
                 .mac-intro { margin: 10px 0 4px; }
-                .mac-after { margin-top: 18px; }
+                .mac-after { clear: both; display: block; width: 100%; margin-top: 12mm; }
                 .mac-legal { margin-top: 8px; }
                 .mac-after .mac-legal:first-child { margin-top: 0; }
             </style>
+            <div class="mac-logo">
+                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
+            </div>
             <t t-out="0"/>
         </div>
         <div t-attf-class="footer o_company_#{company.id}_layout" style="font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10px; line-height: 1.35; color: #222; border-top: 1px solid #222; padding-top: 5px;">
@@ -232,6 +234,7 @@
                     <t t-set="mac_lines" t-value="doc._get_order_lines_to_report()"/>
                     <t t-set="mac_currency" t-value="doc.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
+                    <div class="mac-sums-wrap">
                     <table class="mac-sums o_ignore_layout_styling">
                         <tr>
                             <td style="border: none;">Summe exkl. USt.</td>
@@ -246,7 +249,8 @@
                             <td class="text-end" style="border: none;"><span t-field="doc.amount_total"/> EUR</td>
                         </tr>
                     </table>
-                    <div class="mac-after">
+                    </div>
+                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 12mm;">
                         <div t-if="doc.payment_term_id">
                             <strong>Zahlungskondition:</strong>
                             <span t-field="doc.payment_term_id"/>
@@ -321,6 +325,7 @@
                     <t t-set="mac_lines" t-value="o.invoice_line_ids.filtered(lambda line: line.display_type in ('product', 'line_section', 'line_note'))"/>
                     <t t-set="mac_currency" t-value="o.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
+                    <div class="mac-sums-wrap">
                     <table class="mac-sums o_ignore_layout_styling">
                         <tr>
                             <td style="border: none;">Summe exkl. USt.</td>
@@ -335,7 +340,8 @@
                             <td class="text-end" style="border: none;"><span t-field="o.amount_total"/> EUR</td>
                         </tr>
                     </table>
-                    <div class="mac-after">
+                    </div>
+                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 12mm;">
                         <div t-if="o.invoice_payment_term_id">
                             <strong>Zahlungskondition:</strong>
                             <span t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note"/>
@@ -451,7 +457,7 @@
                             <td style="width: 16%; border-top: 0; border-right: 0; border-bottom: 0; border-left: 0;"/>
                         </tr>
                     </table>
-                    <div class="mac-after">
+                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 12mm;">
                         <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
                     </div>
                 </div>
