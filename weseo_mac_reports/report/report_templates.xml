@@ -73,7 +73,9 @@
                 table.mac-sums td { padding: 3px 0 3px 28px; font-size: 13px; font-weight: 700; }
                 table.mac-sums tr.mac-grand td { border-top: 2px solid #222 !important; padding-top: 5px; font-size: 14px; }
                 .mac-intro { margin: 10px 0 4px; }
-                .mac-legal { margin-top: 10px; }
+                .mac-after { margin-top: 18px; }
+                .mac-legal { margin-top: 8px; }
+                .mac-after .mac-legal:first-child { margin-top: 0; }
             </style>
             <t t-out="0"/>
         </div>
@@ -230,10 +232,6 @@
                     <t t-set="mac_lines" t-value="doc._get_order_lines_to_report()"/>
                     <t t-set="mac_currency" t-value="doc.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
-                    <div t-if="doc.payment_term_id" style="margin-top: 10px;">
-                        <strong>Zahlungskondition:</strong>
-                        <span t-field="doc.payment_term_id"/>
-                    </div>
                     <table class="mac-sums o_ignore_layout_styling">
                         <tr>
                             <td style="border: none;">Summe exkl. USt.</td>
@@ -248,8 +246,14 @@
                             <td class="text-end" style="border: none;"><span t-field="doc.amount_total"/> EUR</td>
                         </tr>
                     </table>
-                    <div class="mac-legal" t-if="doc.note" t-field="doc.note"/>
-                    <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
+                    <div class="mac-after">
+                        <div t-if="doc.payment_term_id">
+                            <strong>Zahlungskondition:</strong>
+                            <span t-field="doc.payment_term_id"/>
+                        </div>
+                        <div class="mac-legal" t-if="doc.note" t-field="doc.note"/>
+                        <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
+                    </div>
                 </div>
             </t>
         </xpath>
@@ -317,11 +321,6 @@
                     <t t-set="mac_lines" t-value="o.invoice_line_ids.filtered(lambda line: line.display_type in ('product', 'line_section', 'line_note'))"/>
                     <t t-set="mac_currency" t-value="o.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
-                    <div t-if="o.invoice_payment_term_id" style="margin-top: 10px;">
-                        <strong>Zahlungskondition:</strong>
-                        <span t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note"/>
-                        <span t-else="" t-field="o.invoice_payment_term_id"/>
-                    </div>
                     <table class="mac-sums o_ignore_layout_styling">
                         <tr>
                             <td style="border: none;">Summe exkl. USt.</td>
@@ -336,8 +335,15 @@
                             <td class="text-end" style="border: none;"><span t-field="o.amount_total"/> EUR</td>
                         </tr>
                     </table>
-                    <div class="mac-legal" t-if="not is_html_empty(o.narration)" t-field="o.narration"/>
-                    <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
+                    <div class="mac-after">
+                        <div t-if="o.invoice_payment_term_id">
+                            <strong>Zahlungskondition:</strong>
+                            <span t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note"/>
+                            <span t-else="" t-field="o.invoice_payment_term_id"/>
+                        </div>
+                        <div class="mac-legal" t-if="not is_html_empty(o.narration)" t-field="o.narration"/>
+                        <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
+                    </div>
                 </div>
             </t>
         </xpath>
@@ -445,7 +451,9 @@
                             <td style="width: 16%; border-top: 0; border-right: 0; border-bottom: 0; border-left: 0;"/>
                         </tr>
                     </table>
-                    <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
+                    <div class="mac-after">
+                        <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
+                    </div>
                 </div>
             </t>
         </xpath>
