@@ -135,19 +135,19 @@
                                 </tr>
                                 <tr t-if="doc.client_order_ref">
                                     <td class="mac-label">Ihr Zeichen</td>
-                                    <td t-field="doc.client_order_ref"/>
+                                    <td><span t-field="doc.client_order_ref"/></td>
                                 </tr>
                                 <tr t-if="doc.partner_id.commercial_partner_id.vat">
                                     <td class="mac-label">UID</td>
-                                    <td t-field="doc.partner_id.commercial_partner_id.vat"/>
+                                    <td><span t-field="doc.partner_id.commercial_partner_id.vat"/></td>
                                 </tr>
                                 <tr t-if="doc.user_id">
                                     <td class="mac-label">Sachbearbeiter</td>
-                                    <td t-field="doc.user_id.name"/>
+                                    <td><span t-field="doc.user_id.name"/></td>
                                 </tr>
                                 <tr t-if="doc.incoterm">
                                     <td class="mac-label">Lieferbedingung</td>
-                                    <td t-field="doc.incoterm"/>
+                                    <td><span t-field="doc.incoterm"/></td>
                                 </tr>
                                 <tr>
                                     <td class="mac-label">Lieferadresse</td>
@@ -208,19 +208,19 @@
                                 </tr>
                                 <tr t-if="o.ref">
                                     <td class="mac-label">Ihr Zeichen</td>
-                                    <td t-field="o.ref"/>
+                                    <td><span t-field="o.ref"/></td>
                                 </tr>
                                 <tr t-if="o.partner_id.commercial_partner_id.vat">
                                     <td class="mac-label">UID</td>
-                                    <td t-field="o.partner_id.commercial_partner_id.vat"/>
+                                    <td><span t-field="o.partner_id.commercial_partner_id.vat"/></td>
                                 </tr>
                                 <tr t-if="o.invoice_user_id">
                                     <td class="mac-label">Sachbearbeiter</td>
-                                    <td t-field="o.invoice_user_id.name"/>
+                                    <td><span t-field="o.invoice_user_id.name"/></td>
                                 </tr>
                                 <tr t-if="o.invoice_incoterm_id">
                                     <td class="mac-label">Lieferbedingung</td>
-                                    <td t-field="o.invoice_incoterm_id"/>
+                                    <td><span t-field="o.invoice_incoterm_id"/></td>
                                 </tr>
                                 <tr t-if="mac_orders">
                                     <td class="mac-label">Auftrag Nr.</td>
@@ -232,7 +232,7 @@
                                 </tr>
                                 <tr t-if="mac_orders">
                                     <td class="mac-label">Auftragsdatum</td>
-                                    <td t-field="mac_orders[:1].date_order" t-options='{"widget": "date"}'/>
+                                    <td><span t-field="mac_orders[:1].date_order" t-options='{"widget": "date"}'/></td>
                                 </tr>
                                 <tr t-if="mac_pickings">
                                     <td class="mac-label">Lieferschein</td>
@@ -244,7 +244,7 @@
                                 </tr>
                                 <tr t-if="mac_pickings">
                                     <td class="mac-label">Lieferdatum</td>
-                                    <td t-field="mac_pickings[:1].date_done" t-options='{"widget": "date"}'/>
+                                    <td><span t-field="mac_pickings[:1].date_done" t-options='{"widget": "date"}'/></td>
                                 </tr>
                                 <tr t-if="o.partner_shipping_id">
                                     <td class="mac-label">Lieferadresse</td>
@@ -297,7 +297,7 @@
                                 </tr>
                                 <tr t-if="mac_partner">
                                     <td class="mac-label">Besteller</td>
-                                    <td t-field="mac_partner.name"/>
+                                    <td><span t-field="mac_partner.name"/></td>
                                 </tr>
                                 <tr t-if="o.sale_id or o.origin">
                                     <td class="mac-label">Auftragsnummer</td>
@@ -305,7 +305,7 @@
                                 </tr>
                                 <tr t-if="o.user_id">
                                     <td class="mac-label">Sachbearbeiter</td>
-                                    <td t-field="o.user_id.name"/>
+                                    <td><span t-field="o.user_id.name"/></td>
                                 </tr>
                             </table>
                         </div>
