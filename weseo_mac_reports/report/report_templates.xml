@@ -67,12 +67,15 @@
                 table.mac-bottom::before { content: none !important; display: none !important; border: 0 !important; }
                 .mac-logo { text-align: right; margin: 0 0 4mm; }
                 .mac-logo img { height: 34mm; width: auto; }
-                .mac-sums-wrap { width: 100%; overflow: hidden; }
-                table.mac-sums { margin-top: 8px; margin-left: auto; border-collapse: collapse; font-size: 13px; font-weight: 700; }
-                table.mac-sums td { padding: 3px 0 3px 28px; font-size: 13px; font-weight: 700; }
-                table.mac-sums tr.mac-grand td { border-top: 2px solid #222 !important; padding-top: 5px; font-size: 14px; }
+                .mac-sums { width: 78mm; margin-top: 8px; margin-left: auto; font-size: 13px; font-weight: 700; }
+                .mac-sum { width: 100%; padding: 2px 0; }
+                .mac-sum-label, .mac-sum-amt { display: inline-block; vertical-align: baseline; }
+                .mac-sum-label { width: 46%; }
+                .mac-sum-amt { width: 52%; text-align: right; }
+                .mac-grand { border-top: 2px solid #222; margin-top: 2px; padding-top: 4px; font-size: 14px; }
                 .mac-intro { margin: 10px 0 4px; }
-                .mac-after { clear: both; display: block; width: 100%; margin-top: 12mm; }
+                .mac-pay { font-size: 14px; line-height: 1.35; }
+                .mac-after { clear: both; display: block; width: 100%; margin-top: 22mm; }
                 .mac-legal { margin-top: 8px; }
                 .mac-after .mac-legal:first-child { margin-top: 0; }
             </style>
@@ -234,24 +237,22 @@
                     <t t-set="mac_lines" t-value="doc._get_order_lines_to_report()"/>
                     <t t-set="mac_currency" t-value="doc.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
-                    <div class="mac-sums-wrap">
-                    <table class="mac-sums o_ignore_layout_styling">
-                        <tr>
-                            <td style="border: none;">Summe exkl. USt.</td>
-                            <td class="text-end" style="border: none;"><span t-field="doc.amount_untaxed"/></td>
-                        </tr>
-                        <tr>
-                            <td style="border: none;">Summe USt.</td>
-                            <td class="text-end" style="border: none;"><span t-field="doc.amount_tax"/></td>
-                        </tr>
-                        <tr class="mac-grand">
-                            <td style="border: none;">Gesamt inkl. USt.</td>
-                            <td class="text-end" style="border: none;"><span t-field="doc.amount_total"/> EUR</td>
-                        </tr>
-                    </table>
+                    <div class="mac-sums">
+                        <div class="mac-sum">
+                            <span class="mac-sum-label">Summe exkl. USt.</span>
+                            <span class="mac-sum-amt"><span t-field="doc.amount_untaxed"/></span>
+                        </div>
+                        <div class="mac-sum">
+                            <span class="mac-sum-label">Summe USt.</span>
+                            <span class="mac-sum-amt"><span t-field="doc.amount_tax"/></span>
+                        </div>
+                        <div class="mac-sum mac-grand">
+                            <span class="mac-sum-label">Gesamt inkl. USt.</span>
+                            <span class="mac-sum-amt"><span t-field="doc.amount_total"/> EUR</span>
+                        </div>
                     </div>
-                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 12mm;">
-                        <div t-if="doc.payment_term_id">
+                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 22mm;">
+                        <div class="mac-pay" t-if="doc.payment_term_id">
                             <strong>Zahlungskondition:</strong>
                             <span t-field="doc.payment_term_id"/>
                         </div>
@@ -325,24 +326,22 @@
                     <t t-set="mac_lines" t-value="o.invoice_line_ids.filtered(lambda line: line.display_type in ('product', 'line_section', 'line_note'))"/>
                     <t t-set="mac_currency" t-value="o.currency_id"/>
                     <t t-call="weseo_mac_reports.price_table"/>
-                    <div class="mac-sums-wrap">
-                    <table class="mac-sums o_ignore_layout_styling">
-                        <tr>
-                            <td style="border: none;">Summe exkl. USt.</td>
-                            <td class="text-end" style="border: none;"><span t-field="o.amount_untaxed"/></td>
-                        </tr>
-                        <tr>
-                            <td style="border: none;">Summe USt.</td>
-                            <td class="text-end" style="border: none;"><span t-field="o.amount_tax"/></td>
-                        </tr>
-                        <tr class="mac-grand">
-                            <td style="border: none;">Gesamt inkl. USt.</td>
-                            <td class="text-end" style="border: none;"><span t-field="o.amount_total"/> EUR</td>
-                        </tr>
-                    </table>
+                    <div class="mac-sums">
+                        <div class="mac-sum">
+                            <span class="mac-sum-label">Summe exkl. USt.</span>
+                            <span class="mac-sum-amt"><span t-field="o.amount_untaxed"/></span>
+                        </div>
+                        <div class="mac-sum">
+                            <span class="mac-sum-label">Summe USt.</span>
+                            <span class="mac-sum-amt"><span t-field="o.amount_tax"/></span>
+                        </div>
+                        <div class="mac-sum mac-grand">
+                            <span class="mac-sum-label">Gesamt inkl. USt.</span>
+                            <span class="mac-sum-amt"><span t-field="o.amount_total"/> EUR</span>
+                        </div>
                     </div>
-                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 12mm;">
-                        <div t-if="o.invoice_payment_term_id">
+                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 22mm;">
+                        <div class="mac-pay" t-if="o.invoice_payment_term_id">
                             <strong>Zahlungskondition:</strong>
                             <span t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note"/>
                             <span t-else="" t-field="o.invoice_payment_term_id"/>
@@ -457,7 +456,7 @@
                             <td style="width: 16%; border-top: 0; border-right: 0; border-bottom: 0; border-left: 0;"/>
                         </tr>
                     </table>
-                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 12mm;">
+                    <div class="mac-after" style="clear: both; display: block; width: 100%; margin-top: 22mm;">
                         <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
                     </div>
                 </div>
