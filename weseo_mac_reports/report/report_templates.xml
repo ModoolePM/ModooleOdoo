@@ -85,36 +85,30 @@
             <t t-out="0"/>
         </div>
         <div t-attf-class="footer o_company_#{company.id}_layout" style="font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10px; line-height: 1.35; color: #222; border-top: 1px solid #222; padding-top: 5px;">
-            <style>
-                .footer table::before { content: none !important; display: none !important; border: 0 !important; }
-                .footer table, .footer td, .footer th { border: none !important; background: transparent !important; }
-            </style>
             <div style="font-weight: 700; font-size: 11px; margin-bottom: 3px;">
                 <span t-field="company.name"/>
             </div>
-            <table class="o_ignore_layout_styling" style="width: 100%; border-collapse: collapse; border: none;">
-                <tr>
-                    <td style="width: 32%; vertical-align: top; padding: 0 12px 0 0; border: none; font-size: 10px; line-height: 1.35;">
-                        <div t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
-                        <div t-if="company.phone">Telefon: <span t-field="company.phone"/></div>
-                        <div t-if="company.email">Email: <span t-field="company.email"/></div>
-                    </td>
-                    <td style="width: 34%; vertical-align: top; padding: 0 12px 0 0; border: none; font-size: 10px; line-height: 1.35;">
-                        <div t-if="company.vat">UID: <span t-field="company.vat"/></div>
-                        <div t-if="company.report_footer" t-field="company.report_footer"/>
-                    </td>
-                    <td style="width: 34%; vertical-align: top; border: none; font-size: 10px; line-height: 1.35;">
-                        <t t-foreach="company.partner_id.bank_ids" t-as="bank">
-                            <div style="margin-bottom: 3px;">
-                                <span t-field="bank.bank_id.name"/>
-                                <div t-if="bank.acc_number">IBAN: <span t-field="bank.acc_number"/></div>
-                                <div t-if="bank.bank_id.bic">BIC: <span t-field="bank.bank_id.bic"/></div>
-                            </div>
-                        </t>
-                        <div t-if="company.website" t-field="company.website"/>
-                    </td>
-                </tr>
-            </table>
+            <div style="width: 100%;">
+                <div style="display: inline-block; width: 31%; vertical-align: top; padding-right: 8px;">
+                    <div t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                    <div t-if="company.phone">Telefon: <span t-field="company.phone"/></div>
+                    <div t-if="company.email">Email: <span t-field="company.email"/></div>
+                </div>
+                <div style="display: inline-block; width: 33%; vertical-align: top; padding-right: 8px;">
+                    <div t-if="company.vat">UID: <span t-field="company.vat"/></div>
+                    <div t-if="company.report_footer" t-field="company.report_footer"/>
+                </div>
+                <div style="display: inline-block; width: 33%; vertical-align: top;">
+                    <t t-foreach="company.partner_id.bank_ids" t-as="bank">
+                        <div style="margin-bottom: 3px;">
+                            <span t-field="bank.bank_id.name"/>
+                            <div t-if="bank.acc_number">IBAN: <span t-field="bank.acc_number"/></div>
+                            <div t-if="bank.bank_id.bic">BIC: <span t-field="bank.bank_id.bic"/></div>
+                        </div>
+                    </t>
+                    <div t-if="company.website" t-field="company.website"/>
+                </div>
+            </div>
             <div style="text-align: center; margin-top: 4px;">
                 Seite <span class="page"/>
             </div>
