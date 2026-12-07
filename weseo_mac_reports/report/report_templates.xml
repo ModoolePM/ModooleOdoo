@@ -14,7 +14,7 @@
         <field name="page_height">0</field>
         <field name="page_width">0</field>
         <field name="orientation">Portrait</field>
-        <field name="margin_top">8</field>
+        <field name="margin_top">5</field>
         <field name="margin_bottom">32</field>
         <field name="margin_left">14</field>
         <field name="margin_right">12</field>
@@ -35,12 +35,11 @@
 
     <template id="external_layout">
         <t t-set="company" t-value="company or (o and o.company_id) or user.company_id"/>
-        <div t-attf-class="header o_company_#{company.id}_layout"/>
         <div t-attf-class="article o_company_#{company.id}_layout"
              t-att-data-oe-model="o and o._name"
              t-att-data-oe-id="o and o.id"
              t-att-data-oe-lang="o and o.env.context.get('lang')"
-             style="font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10.5px; color: #222;">
+             style="font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10.5px; color: #222; margin-top: 0; padding-top: 0;">
             <style>
                 .mac-doc { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10.5px; color: #222; }
                 .mac-doc h1 { font-size: 20px; font-weight: 700; margin: 16px 0 6px; }
