@@ -64,9 +64,10 @@
                 table.mac-bottom { width: 100%; margin-top: 14px; border-collapse: collapse; }
                 table.mac-bottom td { vertical-align: top; border: none !important; background: transparent !important; }
                 table.mac-bottom::before { content: none !important; display: none !important; border: 0 !important; }
-                .mac-logo { text-align: right; margin: 0 0 3mm; line-height: 0; }
-                .mac-logo img { height: 34mm; width: auto; display: block; margin-left: auto; }
-                .mac-col-address { padding-top: 37mm; }
+                .mac-logo { float: right; width: 32mm; margin: 0; line-height: 0; }
+                .mac-logo img { height: 28mm; width: auto; display: block; margin-left: auto; }
+                .mac-col-address { float: left; width: 76mm; }
+                .mac-col-meta { float: left; width: 72mm; padding-left: 2mm; }
                 .mac-sums { width: 78mm; margin-top: 8px; margin-left: auto; font-size: 13px; font-weight: 700; }
                 .mac-sum { width: 100%; padding: 2px 0; }
                 .mac-sum-label, .mac-sum-amt { display: inline-block; vertical-align: baseline; }
@@ -179,7 +180,10 @@
                 <t t-set="o" t-value="doc"/>
                 <div class="page mac-doc">
                     <div class="mac-party" style="overflow: hidden;">
-                        <div class="mac-col-address" style="float: left; width: 46%; padding-right: 16px; padding-top: 37mm;">
+                        <div class="mac-logo">
+                            <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" alt="Logo" style="height: 28mm; width: auto;"/>
+                        </div>
+                        <div class="mac-col-address">
                             <div class="mac-address" t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                             <h1>
                                 <span t-if="env.context.get('proforma')">Proforma</span>
@@ -196,10 +200,7 @@
                                 <span t-field="doc.client_order_ref"/>
                             </div>
                         </div>
-                        <div style="float: right; width: 50%;">
-                            <div class="mac-logo">
-                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
-                            </div>
+                        <div class="mac-col-meta">
                             <div class="mac-field">
                                 <span class="mac-label">Kundennr.</span>
                                 <span t-out="doc.partner_id.commercial_partner_id.ref or ''"/>
@@ -266,7 +267,10 @@
                 <t t-set="mac_pickings" t-value="o._weseo_mac_pickings()"/>
                 <div class="page mac-doc">
                     <div class="mac-party" style="overflow: hidden;">
-                        <div class="mac-col-address" style="float: left; width: 46%; padding-right: 16px; padding-top: 37mm;">
+                        <div class="mac-logo">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" alt="Logo" style="height: 28mm; width: auto;"/>
+                        </div>
+                        <div class="mac-col-address">
                             <div class="mac-address" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                             <h1>
                                 <span t-if="o.move_type == 'out_refund'">Gutschrift</span>
@@ -284,10 +288,7 @@
                                 <span t-field="o.ref"/>
                             </div>
                         </div>
-                        <div style="float: right; width: 50%;">
-                            <div class="mac-logo">
-                                <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
-                            </div>
+                        <div class="mac-col-meta">
                             <div class="mac-field">
                                 <span class="mac-label">Kundennummer</span>
                                 <span t-out="o.partner_id.commercial_partner_id.ref or ''"/>
@@ -358,7 +359,10 @@
                 <t t-set="mac_partner" t-value="o.partner_id"/>
                 <div class="page mac-doc">
                     <div class="mac-party" style="overflow: hidden;">
-                        <div class="mac-col-address" style="float: left; width: 46%; padding-right: 16px; padding-top: 37mm;">
+                        <div class="mac-logo">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" alt="Logo" style="height: 28mm; width: auto;"/>
+                        </div>
+                        <div class="mac-col-address">
                             <div class="mac-address" t-if="o.partner_id" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
                             <h1>Lieferschein</h1>
                             <div>
@@ -373,10 +377,7 @@
                                 <span t-field="o.sale_id.client_order_ref"/>
                             </div>
                         </div>
-                        <div style="float: right; width: 50%;">
-                            <div class="mac-logo">
-                                <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
-                            </div>
+                        <div class="mac-col-meta">
                             <div class="mac-field">
                                 <span class="mac-label">Kundennummer</span>
                                 <span t-out="mac_partner.commercial_partner_id.ref or ''"/>
