@@ -198,7 +198,7 @@
                         </div>
                         <div style="float: right; width: 50%;">
                             <div class="mac-logo">
-                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
                             </div>
                             <div class="mac-field">
                                 <span class="mac-label">Kundennr.</span>
@@ -286,7 +286,7 @@
                         </div>
                         <div style="float: right; width: 50%;">
                             <div class="mac-logo">
-                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
+                                <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
                             </div>
                             <div class="mac-field">
                                 <span class="mac-label">Kundennummer</span>
@@ -375,7 +375,7 @@
                         </div>
                         <div style="float: right; width: 50%;">
                             <div class="mac-logo">
-                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
+                                <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
                             </div>
                             <div class="mac-field">
                                 <span class="mac-label">Kundennummer</span>
