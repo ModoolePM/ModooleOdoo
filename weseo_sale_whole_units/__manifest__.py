@@ -60,11 +60,9 @@ pack.
     'depends': [
         'sale',
         'uom',
+        'website_sale',
     ],
     'data': [
-        'security/res_groups.xml',
-        'security/ir.model.access.csv',
-        'views/product_views.xml',
         'views/uom_uom_views.xml',
         'views/res_config_settings_views.xml',
         'views/sale_portal_templates.xml',

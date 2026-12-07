@@ -1,8 +1,7 @@
 # WESEO Sale Whole Units
 
 Odoo 19 copy on Modoole Staging. The upstream repository is not modified.
-Odoo 19 has no product reference unit, so this copy adds `product.base.unit` and uses the Odoo 19 unit views.
-Do not install this copy together with Website Sale: that module already defines `base_unit_count`.
+On Odoo 19 the reference unit lives in Website Sale, so this copy depends on it and uses the Odoo 19 unit views.
 
 Ein Großhändler verkauft Dichtmasse im Karton zu zwölf, nie eine einzelne Kartusche. Die
 Kundin will trotzdem sehen, was eine Kartusche kostet und wie viele im Karton sind. Dieses

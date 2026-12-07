@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <record id="group_show_uom_price" model="res.groups">
-        <field name="name">Base Unit Price</field>
-    </record>
-</odoo>
