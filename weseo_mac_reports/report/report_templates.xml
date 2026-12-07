@@ -14,12 +14,12 @@
         <field name="page_height">0</field>
         <field name="page_width">0</field>
         <field name="orientation">Portrait</field>
-        <field name="margin_top">36</field>
+        <field name="margin_top">48</field>
         <field name="margin_bottom">32</field>
         <field name="margin_left">14</field>
         <field name="margin_right">12</field>
         <field name="header_line" eval="False"/>
-        <field name="header_spacing">28</field>
+        <field name="header_spacing">42</field>
         <field name="dpi">90</field>
     </record>
 
@@ -36,8 +36,8 @@
     <template id="external_layout">
         <t t-set="company" t-value="company or (o and o.company_id) or user.company_id"/>
         <div t-attf-class="header o_company_#{company.id}_layout" style="font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;">
-            <div style="text-align: right;">
-                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="max-height: 72px;"/>
+            <div style="text-align: right; padding-top: 2mm;">
+                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="height: 34mm; width: auto;"/>
             </div>
         </div>
         <div t-attf-class="article o_company_#{company.id}_layout"
