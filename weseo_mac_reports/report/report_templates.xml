@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Sale Stock inserts the incoterm after the expiration date. A database
+         view removes that date first, so this inherit has to run earlier. -->
+    <record id="sale_stock.report_saleorder_document_inherit_sale_stock" model="ir.ui.view">
+        <field name="priority">10</field>
+    </record>
+
     <template id="external_layout">
         <t t-set="company" t-value="company or (o and o.company_id) or user.company_id"/>
         <div t-attf-class="header o_company_#{company.id}_layout">
