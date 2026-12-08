@@ -352,6 +352,18 @@
                         <div class="mac-legal" t-if="not is_html_empty(o.narration)" t-field="o.narration"/>
                         <p class="mac-legal">Es gelten unsere allgemeinen Geschäftsbedingungen die einen integrierten Bestandteil beim Abschluss des Liefervertrages bilden.</p>
                     </div>
+                    <!-- Not printed. The invoice preview and the UBL primary view
+                         still search for these standard nodes after this replace. -->
+                    <div t-if="False">
+                        <t t-call="web.external_layout"/>
+                        <t t-set="layout_document_title"/>
+                        <div>
+                            <p name="payment_communication">
+                                <t t-if="o.partner_bank_id"/>
+                            </p>
+                        </div>
+                        <div id="qrcode"/>
+                    </div>
                 </div>
             </t>
         </xpath>
