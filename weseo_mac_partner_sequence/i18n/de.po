@@ -76,5 +76,10 @@ msgstr "Wird vergeben, wenn ein Lieferant gespeichert wird. Schließen ohne Spei
 
 #. module: weseo_mac_partner_sequence
 #: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
-msgid "Customer and supplier numbers must be at least this value and six digits."
-msgstr "Kunden- und Lieferantennummern müssen mindestens diesen Wert und sechs Stellen haben."
+msgid "Fixed lower limit"
+msgstr "Feste Untergrenze"
+
+#. module: weseo_mac_partner_sequence
+#: model_terms:ir.ui.view,arch_db:weseo_mac_partner_sequence.res_config_settings_view_form_weseo_numbers
+msgid "Customer and supplier numbers have at least six digits and are never below 100000."
+msgstr "Kunden- und Lieferantennummern haben mindestens sechs Stellen und liegen nie unter 100000."

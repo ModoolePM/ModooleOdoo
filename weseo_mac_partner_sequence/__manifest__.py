@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WESEO – MAC Contact Numbers',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'license': 'OPL-1',
     'author': 'WESEO',
     'category': 'Sales/CRM',

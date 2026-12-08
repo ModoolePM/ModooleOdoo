@@ -14,9 +14,7 @@
                     <setting string="Next supplier number" help="Drawn when a supplier is saved. Closing the form without saving does not consume a number.">
                         <field name="weseo_partner_supplier_next"/>
                     </setting>
-                    <setting string="Minimum number" help="Customer and supplier numbers must be at least this value and six digits.">
-                        <field name="weseo_partner_number_minimum"/>
-                    </setting>
+                    <setting string="Fixed lower limit" help="Customer and supplier numbers have at least six digits and are never below 100000."/>
                 </block>
             </xpath>
         </field>

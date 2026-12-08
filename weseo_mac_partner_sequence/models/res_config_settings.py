@@ -19,6 +19,7 @@ class ResConfigSettings(models.TransientModel):
         string='Minimum Number',
         config_parameter=MINIMUM_PARAM,
         default=DEFAULT_MINIMUM,
+        readonly=True,
     )
 
     @api.model
