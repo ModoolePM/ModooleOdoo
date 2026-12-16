@@ -146,21 +146,21 @@ msgid "Refused"
 msgstr "Abgelehnt"
 
 #. module: skill_path
-#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml:56
 msgid "Not open yet"
 msgstr "Noch nicht offen"
 
 #. module: skill_path
-#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml:83
 msgid "Requested"
 msgstr "Beantragt"
 
 #. module: skill_path
-#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml:86
 msgid "Acquired on"
 msgstr "Erworben am"
 
 #. module: skill_path
-#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml:89
 msgid "Extended on"
 msgstr "Erweitert am"
