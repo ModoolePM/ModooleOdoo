@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Each proof can be switched off. An upgrade must not turn a company choice back on. -->
+    <record id="rule_first_entry" model="skill.milestone.rule">
+        <field name="name">First Entry Level</field>
+        <field name="sequence">1</field>
+        <field name="event">first_entry</field>
+        <field name="segments">1</field>
+    </record>
+    <record id="rule_level_up" model="skill.milestone.rule">
+        <field name="name">Level Up</field>
+        <field name="sequence">2</field>
+        <field name="event">level_up</field>
+        <field name="segments">1</field>
+    </record>
+    <record id="rule_certificate" model="skill.milestone.rule">
+        <field name="name">Certificate</field>
+        <field name="sequence">3</field>
+        <field name="event">certificate</field>
+        <field name="segments">1</field>
+    </record>
+    <record id="rule_job_change" model="skill.milestone.rule">
+        <field name="name">Job Change</field>
+        <field name="sequence">4</field>
+        <field name="event">job_change</field>
+        <field name="segments">1</field>
+    </record>
+    <record id="rule_manual" model="skill.milestone.rule">
+        <field name="name">Manual Proof</field>
+        <field name="sequence">5</field>
+        <field name="event">manual</field>
+        <field name="segments">1</field>
+    </record>
+
+</odoo>

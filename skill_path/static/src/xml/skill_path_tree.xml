@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="skill_path.SkillPathTreeWidget">
+        <SkillPathBoard t-if="employeeId" t-att-employeeId="employeeId"/>
+    </t>
+
+    <t t-name="skill_path.SkillPathAction">
+        <div class="o_skill_path o_skill_path_action">
+            <SkillPathBoard t-att-showPeople="true"/>
+        </div>
+    </t>
+
+    <t t-name="skill_path.SkillPathBoard">
+        <div class="o_skill_path">
+            <p t-if="state.error" class="alert alert-warning" role="alert" t-esc="state.error"/>
+            <div t-if="props.showPeople and state.people.length" class="o_skill_path_people">
+                <label>
+                    <span>Person</span>
+                    <select class="form-select" t-on-change="onPerson">
+                        <option t-foreach="state.people" t-as="person" t-key="person.id" t-att-value="person.id" t-att-selected="person.id === state.employeeId" t-esc="person.name"/>
+                    </select>
+                </label>
+            </div>
+            <t t-if="state.tree">
+                <div class="o_skill_path_summary">
+                    <div>
+                        <span class="o_skill_path_label">Group</span>
+                        <strong t-esc="state.tree.band"/>
+                    </div>
+                    <div>
+                        <span class="o_skill_path_label">Profile</span>
+                        <strong t-esc="state.tree.profile_score"/>
+                    </div>
+                    <div>
+                        <span class="o_skill_path_label">Department coverage</span>
+                        <strong><t t-esc="state.tree.coverage"/>%</strong>
+                    </div>
+                    <div class="o_skill_path_bar" role="img">
+                        <span class="o_skill_path_label">Level <t t-esc="state.tree.level"/></span>
+                        <span t-foreach="quarters" t-as="quarter" t-key="quarter" t-att-class="quarter &lt; state.tree.segment ? 'o_skill_path_quarter o_skill_path_quarter_on' : 'o_skill_path_quarter'"/>
+                    </div>
+                </div>
+                <ul t-if="state.tree.other_departments.length" class="o_skill_path_others">
+                    <li t-foreach="state.tree.other_departments" t-as="other" t-key="other.id">
+                        <t t-esc="other.name"/>: <t t-esc="other.coverage"/>%
+                    </li>
+                </ul>
+                <section t-foreach="state.tree.lanes" t-as="lane" t-key="lane.key" class="o_skill_path_lane">
+                    <h3 t-esc="lane.label"/>
+                    <div class="o_skill_path_nodes">
+                        <t t-foreach="laneNodes(lane)" t-as="node" t-key="node.category.id">
+                            <article t-att-class="'o_skill_path_branch' + (node.category.open ? '' : ' o_skill_path_branch_closed')" t-att-style="'margin-left:' + (node.depth * 28) + 'px'">
+                                <header>
+                                    <strong t-esc="node.category.name"/>
+                                    <span t-if="!node.category.open" class="o_skill_path_closed">Not open yet</span>
+                                </header>
+                                <t t-if="node.category.open">
+                                    <t t-foreach="node.category.skills" t-as="skill" t-key="skill.id">
+                                        <t t-call="skill_path.SkillNode"/>
+                                    </t>
+                                </t>
+                            </article>
+                        </t>
+                        <article t-foreach="lane.skills" t-as="skill" t-key="skill.id" class="o_skill_path_branch">
+                            <t t-call="skill_path.SkillNode"/>
+                        </article>
+                    </div>
+                </section>
+                <div t-if="state.tree.can_rate" class="o_skill_path_manual">
+                    <input class="form-control" placeholder="Manual proof" t-att-value="state.manual" t-on-input="onManual"/>
+                    <button type="button" class="btn btn-secondary" t-on-click="submitManual">Add manual proof</button>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="skill_path.SkillNode">
+        <div t-att-class="'o_skill_path_skill' + (skill.critical ? ' o_skill_path_skill_critical' : '') + (skill.locked ? ' o_skill_path_skill_locked' : '')">
+            <div class="o_skill_path_skill_title">
+                <strong t-esc="skill.name"/>
+                <span t-if="skill.level">Level: <t t-esc="skill.level"/></span>
+                <span t-if="skill.requested" class="o_skill_path_requested">Requested</span>
+                <span t-if="skill.locked">Locked</span>
+            </div>
+            <p t-if="skill.acquired_on">Acquired on <t t-esc="skill.acquired_on"/></p>
+            <ul t-if="skill.extensions.length">
+                <li t-foreach="skill.extensions" t-as="extension" t-key="extension.date + extension.level">
+                    Extended on <t t-esc="extension.date"/> to <t t-esc="extension.level"/>
+                </li>
+            </ul>
+            <div t-if="state.tree.can_request and !skill.locked" class="o_skill_path_request">
+                <select class="form-select" t-on-change="(ev) => this.onLevel(skill.id, ev)">
+                    <option value="">Level</option>
+                    <option t-foreach="skill.levels" t-as="level" t-key="level.id" t-att-value="level.id" t-esc="level.name"/>
+                </select>
+                <input class="form-control" placeholder="What you showed" t-on-input="onReason"/>
+                <button type="button" class="btn btn-primary" t-on-click="() => this.submitRequest(skill)">Request</button>
+            </div>
+            <div t-if="state.tree.can_rate and !skill.locked and !skill.requested" class="o_skill_path_request">
+                <select class="form-select" t-on-change="(ev) => this.onLevel(skill.id, ev)">
+                    <option value="">Level</option>
+                    <option t-foreach="skill.levels" t-as="level" t-key="level.id" t-att-value="level.id" t-esc="level.name"/>
+                </select>
+                <input class="form-control" placeholder="What was shown" t-on-input="onReason"/>
+                <button type="button" class="btn btn-primary" t-on-click="() => this.submitRate(skill)">Set level</button>
+            </div>
+            <button t-if="state.tree.can_rate and skill.requested" type="button" class="btn btn-primary" t-on-click="() => this.submitConfirm(skill)">Confirm</button>
+        </div>
+    </t>
+
+</templates>

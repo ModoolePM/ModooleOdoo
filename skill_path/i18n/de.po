@@ -1,0 +1,166 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* skill_path
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: skill_path
+#: model:ir.actions.client,name:skill_path.action_skill_path_board
+#: model:ir.ui.menu,name:skill_path.menu_skill_path_board
+msgid "My Skill Path"
+msgstr "Mein Skill-Pfad"
+
+#. module: skill_path
+#: model:ir.ui.menu,name:skill_path.menu_skill_path_root
+#: model:ir.ui.menu,name:skill_path.menu_skill_path_config
+#: model_terms:ir.ui.view,arch_db:skill_path.hr_employee_view_form_skill_path
+msgid "Skill Path"
+msgstr "Skill-Pfad"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_band_id
+#: model:ir.model.fields,field_description:skill_path.field_skill_band__name
+msgid "Group"
+msgstr "Gruppe"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_level
+msgid "Level"
+msgstr "Stufe"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_segment
+msgid "Segment"
+msgstr "Segment"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_profile_score
+msgid "Profile Score"
+msgstr "Profilwert"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_coverage
+msgid "Department Coverage"
+msgstr "Abdeckung der Abteilung"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_other_use
+msgid "Use for Other Departments"
+msgstr "Nutzen für andere Abteilungen"
+
+#. module: skill_path
+#: model:ir.model.fields,field_description:skill_path.field_hr_employee__skill_path_manual_reason
+msgid "Manual Proof"
+msgstr "Manueller Nachweis"
+
+#. module: skill_path
+#: model:skill.band,name:skill_path.band_entry
+msgid "Entry"
+msgstr "Einstieg"
+
+#. module: skill_path
+#: model:skill.band,name:skill_path.band_developing
+msgid "Developing"
+msgstr "Im Aufbau"
+
+#. module: skill_path
+#: model:skill.band,name:skill_path.band_solid
+msgid "Solid"
+msgstr "Solide"
+
+#. module: skill_path
+#: model:skill.band,name:skill_path.band_strong
+msgid "Strong"
+msgstr "Stark"
+
+#. module: skill_path
+#: model:skill.band,name:skill_path.band_distinctive
+msgid "Distinctive"
+msgstr "Ausgeprägt"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_department_use__weight__useful
+msgid "Useful"
+msgstr "Nützlich"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_department_use__weight__important
+msgid "Important"
+msgstr "Wichtig"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_department_use__weight__critical
+msgid "Critical"
+msgstr "Kritisch"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_department_use__use_kind__home
+msgid "Home"
+msgstr "Heimat"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_department_use__use_kind__also
+msgid "Also Useful"
+msgstr "Auch nützlich"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_reward__kind__recognition
+msgid "Recognition"
+msgstr "Anerkennung"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_reward__kind__valued
+msgid "With Value"
+msgstr "Mit Wert"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_reward_grant__state__proposed
+msgid "Proposal"
+msgstr "Vorschlag"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_reward_grant__state__granted
+msgid "Granted"
+msgstr "Zuerkannt"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_rating__state__open
+msgid "Open"
+msgstr "Offen"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_rating__state__confirmed
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+#. module: skill_path
+#: model:ir.model.fields.selection,name:skill_path.selection__skill_rating__state__refused
+msgid "Refused"
+msgstr "Abgelehnt"
+
+#. module: skill_path
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+msgid "Not open yet"
+msgstr "Noch nicht offen"
+
+#. module: skill_path
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+msgid "Requested"
+msgstr "Beantragt"
+
+#. module: skill_path
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+msgid "Acquired on"
+msgstr "Erworben am"
+
+#. module: skill_path
+#: code:addons/skill_path/static/src/xml/skill_path_tree.xml
+msgid "Extended on"
+msgstr "Erweitert am"

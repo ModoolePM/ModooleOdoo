@@ -1,0 +1,94 @@
+.o_skill_path {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.o_skill_path_summary,
+.o_skill_path_people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: end;
+}
+
+.o_skill_path_label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.o_skill_path_bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.o_skill_path_quarter {
+    width: 2.2rem;
+    height: 0.7rem;
+    border: 1px solid #6b7280;
+    border-radius: 2px;
+    background: transparent;
+}
+
+.o_skill_path_quarter_on {
+    background: #1f6b4a;
+    border-color: #1f6b4a;
+}
+
+.o_skill_path_lane h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+.o_skill_path_branch {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    background: #fff;
+}
+
+.o_skill_path_branch_closed {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.o_skill_path_closed,
+.o_skill_path_requested {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.o_skill_path_skill {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.o_skill_path_skill_critical {
+    border-left: 4px solid #b45309;
+    padding-left: 0.5rem;
+}
+
+.o_skill_path_skill_locked {
+    opacity: 0.72;
+}
+
+.o_skill_path_skill_title,
+.o_skill_path_request,
+.o_skill_path_manual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.o_skill_path_request .form-control,
+.o_skill_path_manual .form-control,
+.o_skill_path_people .form-select,
+.o_skill_path_request .form-select {
+    max-width: 16rem;
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Renaming a band is the company's choice. An upgrade must not put the old names back. -->
+    <record id="band_entry" model="skill.band">
+        <field name="name">Entry</field>
+        <field name="sequence">1</field>
+        <field name="min_score">0</field>
+        <field name="max_score">24</field>
+    </record>
+    <record id="band_developing" model="skill.band">
+        <field name="name">Developing</field>
+        <field name="sequence">2</field>
+        <field name="min_score">25</field>
+        <field name="max_score">49</field>
+    </record>
+    <record id="band_solid" model="skill.band">
+        <field name="name">Solid</field>
+        <field name="sequence">3</field>
+        <field name="min_score">50</field>
+        <field name="max_score">74</field>
+    </record>
+    <record id="band_strong" model="skill.band">
+        <field name="name">Strong</field>
+        <field name="sequence">4</field>
+        <field name="min_score">75</field>
+        <field name="max_score">89</field>
+    </record>
+    <record id="band_distinctive" model="skill.band">
+        <field name="name">Distinctive</field>
+        <field name="sequence">5</field>
+        <field name="min_score">90</field>
+        <field name="max_score">100</field>
+    </record>
+
+</odoo>

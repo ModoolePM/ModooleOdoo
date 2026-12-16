@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_employee_view_form_skill_path" model="ir.ui.view">
+        <field name="name">hr.employee.form.skill.path</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_skills.hr_employee_view_form"/>
+        <field name="arch" type="xml">
+            <page name="certification" position="after">
+                <page name="skill_path" string="Skill Path">
+                    <group>
+                        <group>
+                            <field name="skill_path_band_id"/>
+                            <field name="skill_path_profile_score"/>
+                            <field name="skill_path_coverage"/>
+                        </group>
+                        <group>
+                            <field name="skill_path_level"/>
+                            <field name="skill_path_segment"/>
+                            <field name="skill_path_other_use"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="skill_path_manual_reason" placeholder="What was shown"/>
+                        <button name="action_skill_path_manual" type="object" string="Add Manual Proof" class="btn-secondary"/>
+                    </group>
+                    <widget name="skill_path_tree"/>
+                </page>
+            </page>
+        </field>
+    </record>
+
+</odoo>

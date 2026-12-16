@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_skill_path_board" model="ir.actions.client">
+        <field name="name">My Skill Path</field>
+        <field name="tag">skill_path_board</field>
+    </record>
+
+    <menuitem
+        id="menu_skill_path_root"
+        name="Skill Path"
+        parent="hr.menu_hr_root"
+        sequence="46"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="menu_skill_path_board"
+        name="My Skill Path"
+        parent="menu_skill_path_root"
+        action="action_skill_path_board"
+        sequence="1"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="menu_skill_path_to_confirm"
+        name="Requests to Confirm"
+        parent="menu_skill_path_root"
+        action="skill_rating_action_to_confirm"
+        sequence="2"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="menu_skill_path_my_rewards"
+        name="My Rewards"
+        parent="menu_skill_path_root"
+        action="skill_reward_grant_action_mine"
+        sequence="3"
+        groups="base.group_user"/>
+
+    <menuitem
+        id="menu_skill_path_config"
+        name="Skill Path"
+        parent="hr.menu_human_resources_configuration"
+        sequence="46"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_category"
+        name="Branches"
+        parent="menu_skill_path_config"
+        action="skill_category_action"
+        sequence="1"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_use"
+        name="Department Uses"
+        parent="menu_skill_path_config"
+        action="skill_department_use_action"
+        sequence="2"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_prerequisite"
+        name="Prerequisites"
+        parent="menu_skill_path_config"
+        action="skill_prerequisite_action"
+        sequence="3"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_band"
+        name="Profile Groups"
+        parent="menu_skill_path_config"
+        action="skill_band_action"
+        sequence="4"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_rule"
+        name="Proof Rules"
+        parent="menu_skill_path_config"
+        action="skill_milestone_rule_action"
+        sequence="5"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_reward"
+        name="Rewards"
+        parent="menu_skill_path_config"
+        action="skill_reward_action"
+        sequence="6"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_grant"
+        name="Granted Rewards"
+        parent="menu_skill_path_config"
+        action="skill_reward_grant_action"
+        sequence="7"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_rating"
+        name="Skill Requests"
+        parent="menu_skill_path_config"
+        action="skill_rating_action"
+        sequence="8"
+        groups="hr.group_hr_user"/>
+
+    <menuitem
+        id="menu_skill_path_history"
+        name="Level History"
+        parent="menu_skill_path_config"
+        action="skill_level_history_action"
+        sequence="9"
+        groups="hr.group_hr_user"/>
+
+</odoo>

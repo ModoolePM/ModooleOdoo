@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="skill_reward_view_list" model="ir.ui.view">
+        <field name="name">skill.reward.list</field>
+        <field name="model">skill.reward</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_reward_view_form" model="ir.ui.view">
+        <field name="name">skill.reward.form</field>
+        <field name="model">skill.reward</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="kind"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="notice"/>
+                    </group>
+                    <field name="rule_ids">
+                        <list editable="bottom">
+                            <field name="event"/>
+                            <field name="only_weighted"/>
+                            <field name="department_id"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_reward_action" model="ir.actions.act_window">
+        <field name="name">Rewards</field>
+        <field name="res_model">skill.reward</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="skill_reward_grant_view_list" model="ir.ui.view">
+        <field name="name">skill.reward.grant.list</field>
+        <field name="model">skill.reward.grant</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="reward_id"/>
+                <field name="state"/>
+                <field name="notified_on"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_reward_grant_view_form" model="ir.ui.view">
+        <field name="name">skill.reward.grant.form</field>
+        <field name="model">skill.reward.grant</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_grant" type="object" string="Grant" invisible="state != 'proposed'" class="btn-primary" groups="hr.group_hr_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="proposed,granted"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="reward_id"/>
+                        <field name="milestone_log_id"/>
+                        <field name="notified_on" readonly="1"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_reward_grant_action" model="ir.actions.act_window">
+        <field name="name">Granted Rewards</field>
+        <field name="res_model">skill.reward.grant</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="skill_reward_grant_action_mine" model="ir.actions.act_window">
+        <field name="name">My Rewards</field>
+        <field name="res_model">skill.reward.grant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid), ('state', '=', 'granted')]</field>
+    </record>
+
+</odoo>

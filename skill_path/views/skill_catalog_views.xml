@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_skill_view_form_skill_path" model="ir.ui.view">
+        <field name="name">hr.skill.form.skill.path</field>
+        <field name="model">hr.skill</field>
+        <field name="inherit_id" ref="hr_skills.hr_skill_view_form"/>
+        <field name="arch" type="xml">
+            <field name="skill_type_id" position="after">
+                <field name="category_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="skill_category_view_list" model="ir.ui.view">
+        <field name="name">skill.category.list</field>
+        <field name="model">skill.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="department_id"/>
+                <field name="gate_skill_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_category_view_form" model="ir.ui.view">
+        <field name="name">skill.category.form</field>
+        <field name="model">skill.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="parent_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="gate_skill_id"/>
+                            <field name="gate_skill_type_id" invisible="1"/>
+                            <field name="gate_level_id"/>
+                        </group>
+                    </group>
+                    <field name="skill_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="skill_type_id"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_category_action" model="ir.actions.act_window">
+        <field name="name">Skill Branches</field>
+        <field name="res_model">skill.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="skill_department_use_view_list" model="ir.ui.view">
+        <field name="name">skill.department.use.list</field>
+        <field name="model">skill.department.use</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="skill_id"/>
+                <field name="department_id"/>
+                <field name="use_kind"/>
+                <field name="weight"/>
+                <field name="min_level_id"/>
+                <field name="notify"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_department_use_view_form" model="ir.ui.view">
+        <field name="name">skill.department.use.form</field>
+        <field name="model">skill.department.use</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="skill_id"/>
+                            <field name="skill_type_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="department_id"/>
+                            <field name="use_kind"/>
+                        </group>
+                        <group>
+                            <field name="weight"/>
+                            <field name="min_level_id"/>
+                            <field name="notify"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_department_use_action" model="ir.actions.act_window">
+        <field name="name">Department Uses</field>
+        <field name="res_model">skill.department.use</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="skill_prerequisite_view_list" model="ir.ui.view">
+        <field name="name">skill.prerequisite.list</field>
+        <field name="model">skill.prerequisite</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="skill_id"/>
+                <field name="required_skill_id"/>
+                <field name="min_level_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_prerequisite_view_form" model="ir.ui.view">
+        <field name="name">skill.prerequisite.form</field>
+        <field name="model">skill.prerequisite</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="skill_id"/>
+                        <field name="required_skill_id"/>
+                        <field name="required_skill_type_id" invisible="1"/>
+                        <field name="min_level_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_prerequisite_action" model="ir.actions.act_window">
+        <field name="name">Prerequisites</field>
+        <field name="res_model">skill.prerequisite</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="skill_band_view_list" model="ir.ui.view">
+        <field name="name">skill.band.list</field>
+        <field name="model">skill.band</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="min_score"/>
+                <field name="max_score"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_band_view_form" model="ir.ui.view">
+        <field name="name">skill.band.form</field>
+        <field name="model">skill.band</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="min_score"/>
+                        <field name="max_score"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_band_action" model="ir.actions.act_window">
+        <field name="name">Profile Groups</field>
+        <field name="res_model">skill.band</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="skill_milestone_rule_view_list" model="ir.ui.view">
+        <field name="name">skill.milestone.rule.list</field>
+        <field name="model">skill.milestone.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="event"/>
+                <field name="segments"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="skill_milestone_rule_view_form" model="ir.ui.view">
+        <field name="name">skill.milestone.rule.form</field>
+        <field name="model">skill.milestone.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="event"/>
+                        <field name="segments"/>
+                        <field name="active"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="skill_milestone_rule_action" model="ir.actions.act_window">
+        <field name="name">Proof Rules</field>
+        <field name="res_model">skill.milestone.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

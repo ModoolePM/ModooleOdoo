@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A normal user reads their own path, a manager reads direct reports,
+         and the manager of a department reads people whose skills raised an alert there.
+         HR reads the company. Same-group rules are combined, so the read rule does not also grant write. -->
+    <record id="rule_skill_path_company_band" model="ir.rule">
+        <field name="name">Skill band: company</field>
+        <field name="model_id" ref="model_skill_band"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_company_category" model="ir.rule">
+        <field name="name">Skill branch: company</field>
+        <field name="model_id" ref="model_skill_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_company_use" model="ir.rule">
+        <field name="name">Skill department use: company</field>
+        <field name="model_id" ref="model_skill_department_use"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_company_rule" model="ir.rule">
+        <field name="name">Skill proof rule: company</field>
+        <field name="model_id" ref="model_skill_milestone_rule"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_company_reward" model="ir.rule">
+        <field name="name">Skill reward: company</field>
+        <field name="model_id" ref="model_skill_reward"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_company_reward_rule" model="ir.rule">
+        <field name="name">Skill reward rule: company</field>
+        <field name="model_id" ref="model_skill_reward_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- The person sees their own rewards. The direct manager sees the reports. HR sees all. -->
+    <record id="rule_skill_path_grant_read" model="ir.rule">
+        <field name="name">Skill reward grant: own or direct reports</field>
+        <field name="model_id" ref="model_skill_reward_grant"/>
+        <field name="domain_force">['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_grant_company" model="ir.rule">
+        <field name="name">Skill reward grant: company</field>
+        <field name="model_id" ref="model_skill_reward_grant"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_grant_hr" model="ir.rule">
+        <field name="name">Skill reward grant: HR</field>
+        <field name="model_id" ref="model_skill_reward_grant"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <!-- Ratings, history, proofs and alerts follow the same people as the tree. -->
+    <record id="rule_skill_path_rating_read" model="ir.rule">
+        <field name="name">Skill rating: own, direct reports, or an alerted department</field>
+        <field name="model_id" ref="model_skill_rating"/>
+        <field name="domain_force">['|', '|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.skill_path_alert_department_ids.manager_id.user_id', '=', user.id)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_rating_write_manager" model="ir.rule">
+        <field name="name">Skill rating: the direct manager confirms</field>
+        <field name="model_id" ref="model_skill_rating"/>
+        <field name="domain_force">[('employee_id.parent_id.user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_rating_hr" model="ir.rule">
+        <field name="name">Skill rating: HR</field>
+        <field name="model_id" ref="model_skill_rating"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_rating_company" model="ir.rule">
+        <field name="name">Skill rating: company</field>
+        <field name="model_id" ref="model_skill_rating"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_history_read" model="ir.rule">
+        <field name="name">Skill history: own, direct reports, or an alerted department</field>
+        <field name="model_id" ref="model_skill_level_history"/>
+        <field name="domain_force">['|', '|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.skill_path_alert_department_ids.manager_id.user_id', '=', user.id)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_history_hr" model="ir.rule">
+        <field name="name">Skill history: HR</field>
+        <field name="model_id" ref="model_skill_level_history"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_history_company" model="ir.rule">
+        <field name="name">Skill history: company</field>
+        <field name="model_id" ref="model_skill_level_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_log_read" model="ir.rule">
+        <field name="name">Skill proof: own, direct reports, or an alerted department</field>
+        <field name="model_id" ref="model_skill_milestone_log"/>
+        <field name="domain_force">['|', '|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.skill_path_alert_department_ids.manager_id.user_id', '=', user.id)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_log_hr" model="ir.rule">
+        <field name="name">Skill proof: HR</field>
+        <field name="model_id" ref="model_skill_milestone_log"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_log_company" model="ir.rule">
+        <field name="name">Skill proof: company</field>
+        <field name="model_id" ref="model_skill_milestone_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_skill_path_alert_read" model="ir.rule">
+        <field name="name">Skill alert: own, direct reports, or an alerted department</field>
+        <field name="model_id" ref="model_skill_alert"/>
+        <field name="domain_force">['|', '|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id), ('department_use_id.department_id.manager_id.user_id', '=', user.id)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_alert_hr" model="ir.rule">
+        <field name="name">Skill alert: HR</field>
+        <field name="model_id" ref="model_skill_alert"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_alert_company" model="ir.rule">
+        <field name="name">Skill alert: company</field>
+        <field name="model_id" ref="model_skill_alert"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- A department manager may suggest a further use. They do not publish it. -->
+    <record id="rule_skill_path_use_suggest" model="ir.rule">
+        <field name="name">Skill department use: a manager suggests a line</field>
+        <field name="model_id" ref="model_skill_department_use"/>
+        <field name="domain_force">[('department_id.manager_id.user_id', '=', user.id), ('state', '=', 'suggested')]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_skill_path_use_hr" model="ir.rule">
+        <field name="name">Skill department use: HR</field>
+        <field name="model_id" ref="model_skill_department_use"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+</odoo>
