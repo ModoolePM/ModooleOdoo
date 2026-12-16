@@ -2,12 +2,12 @@
 <templates xml:space="preserve">
 
     <t t-name="skill_path.SkillPathTreeWidget">
-        <SkillPathBoard t-if="employeeId" t-att-employeeId="employeeId"/>
+        <SkillPathBoard t-if="employeeId" employeeId="employeeId"/>
     </t>
 
     <t t-name="skill_path.SkillPathAction">
         <div class="o_skill_path o_skill_path_action">
-            <SkillPathBoard t-att-showPeople="true"/>
+            <SkillPathBoard showPeople="true"/>
         </div>
     </t>
 
