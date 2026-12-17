@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Skill Path',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'license': 'OPL-1',
     'author': 'WESEO',
     'category': 'Human Resources',

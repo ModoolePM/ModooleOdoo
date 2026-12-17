@@ -6,7 +6,8 @@
     </t>
 
     <t t-name="skill_path.SkillPathAction">
-        <div class="o_skill_path o_skill_path_action">
+        <!-- o_content is the only region the desktop action manager scrolls. -->
+        <div class="o_skill_path o_skill_path_action o_content">
             <SkillPathBoard showPeople="true"/>
         </div>
     </t>
